@@ -1,0 +1,1 @@
+recuerda que es una pwa para el teléno que se tiene que conectar a supabase para registrar la informació  You can hotlink images from the html

@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendario — Femality</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ea01579edff5549e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#983E23',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#B85538',
+        'on-primary-container': '#FFF8F6',
+        'primary-tint': '#FFEDE8',
+        'on-primary-tint': '#5F1500',
+        'secondary': '#48654D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#C7E8C9',
+        'on-secondary-container': '#1A3621',
+        'tertiary': '#6F5A54',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FDF9F3',
+        'on-background': '#1C1C18',
+        'surface': '#FDF9F3',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F7F3ED',
+        'surface-container': '#F1EDE7',
+        'surface-container-high': '#EBE8E2',
+        'on-surface': '#1C1C18',
+        'on-surface-variant': '#56423D',
+        'outline': '#89726C',
+        'outline-variant': '#DCC0B9',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Alegreya"', 'sans-serif'],
+        'headline': ['"Alegreya"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col pb-24">
+
+    <!-- Top App Shell Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-sm border-b border-outline-variant bg-surface">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary-tint text-primary" aria-hidden="true">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">spa</span>
+        </span>
+        <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Femality</span>
+      </div>
+      <a href="../elegir-etapa/ElegirMiEtapa.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-label-lg text-primary" aria-hidden="true">tune</span>
+        <span data-design-text-token="label-md">Mi etapa</span>
+      </a>
+    </header>
+
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Month Header -->
+      <section class="flex items-center justify-between gap-gutter-sm">
+        <h1 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Diciembre 2026</h1>
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" aria-label="Mes anterior" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+          </button>
+          <button type="button" aria-label="Mes siguiente" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Calendar Card -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+        <!-- Weekday Headers -->
+        <div class="grid grid-cols-7 text-center gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Lun</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Mar</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Mié</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Jue</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Vie</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sáb</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Dom</span>
+        </div>
+
+        <!-- Calendar Grid (Dec 2026 starts on Tuesday) -->
+        <div id="calendar-days" class="grid grid-cols-7 gap-gutter-xs text-center">
+          <div></div>
+          <!-- Days 1-5: Regla -->
+          <button type="button" data-day="1" class="cal-day h-11 rounded-md bg-primary text-on-primary font-label text-label-md flex flex-col items-center justify-center tabular-nums">1</button>
+          <button type="button" data-day="2" class="cal-day h-11 rounded-md bg-primary text-on-primary font-label text-label-md flex flex-col items-center justify-center tabular-nums">2</button>
+          <button type="button" data-day="3" class="cal-day h-11 rounded-md bg-primary text-on-primary font-label text-label-md flex flex-col items-center justify-center tabular-nums">3</button>
+          <button type="button" data-day="4" class="cal-day h-11 rounded-md bg-primary text-on-primary font-label text-label-md flex flex-col items-center justify-center tabular-nums">4</button>
+          <button type="button" data-day="5" class="cal-day h-11 rounded-md bg-primary text-on-primary font-label text-label-md flex flex-col items-center justify-center tabular-nums">5</button>
+          <button type="button" data-day="6" class="cal-day h-11 rounded-md bg-surface text-on-surface font-body text-body-md flex flex-col items-center justify-center tabular-nums hover:bg-surface-container-low">6</button>
+
+          <button type="button" data-day="7" class="cal-day h-11 rounded-md bg-surface text-on-surface font-body text-body-md flex flex-col items-center justify-center tabular-nums hover:bg-surface-container-low">7</button>
+          <button type="button" data-day="8" class="cal-day h-11 rounded-md bg-surface text-on-surface font-body text-body-md flex flex-col items-center justify-center tabular-nums hover:bg-surface-container-low">
+            <span>8</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-on-surface-variant" aria-hidden="true"></span>
+          </button>
+          <button type="button" data-day="9" class="cal-day h-11 rounded-md bg-surface text-on-surface font-body text-body-md flex flex-col items-center justify-center tabular-nums hover:bg-surface-container-low">9</button>
+          <!-- Day 10: Today + Selected + Note -->
+          <button type="button" data-day="10" aria-current="date" class="cal-day h-11 rounded-md bg-primary-tint border-2 border-primary text-on-primary-tint font-label text-label-md flex flex-col items-center justify-center tabular-nums">
+            <span>10</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+          </button>
+          <button type="button" data-day="11" class="cal-day h-11 rounded-md bg-surface text-on-surface font-body text-body-md flex flex-col items-center justify-center tabular-nums hover:bg-surface-container-low">11</button>
+          <button type="button" data-day="12" class="cal-day h-11 rounded-md bg-surface text-on-surface font-body text-body-md flex flex-col items-center justify-center tabular-nums hover:bg-surface-container-low">12</button>
+          <button type="button" data-day="13" class="cal-day h-11 rounded-md bg-surface text-on-surface font-body text-body-md flex flex-col items-center justify-center tabular-nums hover:bg-surface-container-low">13</button>
+
+          <button type="button" data-day="14" class="cal-day h-11 rounded-md bg-surface text-on-surface font-body text-body-md flex flex-col items-center justify-center tabular-nums hover:bg-surface-container-low">14</button>
+          <button type="button" data-day="15" class="cal-day h-11 rounded-md bg-surface text-on-surface font-body text-body-md flex flex-col items-center justify-center tabular-nums hover:bg-surface-container-low">15</button>
+          <!-- Day 16: Visita médica -->
+          <button type="button" data-day="16" class="cal-day h-11 rounded-md bg-secondary-container text-on-secondary-container border border-secondary font-label text-label-md flex flex-col items-center justify-center tabular-nums">
+            <span>16</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+          </button>
+          <button type="button" data-day="17" class="cal-day h-11 rounded-md bg-surface text-on-surface font-body text-body-md flex flex-col items-center justify-center tabular-nums hover:bg-surface-container-low">17</button>
+          <button type="button" data-day="18" class="cal-day h-11 rounded-md bg-surface text-on-surface font-body text-body-md flex flex-col items-center justify-center tabular-nums hover:bg-surface-container-low">18</button>
+          <button type="button" data-day="19" class="cal-day h-11 rounded-md bg-surface text-on-surface font-body text-body-md flex flex-col items-center justify-center tabular-nums hover:bg-surface-container-low">19</button>
+          <button type="button" data-day="20" class="cal-day h-11 rounded-md bg-surface text-on-surface font-body text-body-md flex flex-col items-center justify-center tabular-nums hover:bg-surface-container-low">20</button>
+
+          <button type="button" data-day="21" class="cal-day h-11 rounded-md bg-surface text-on-surface font-body text-body-md flex flex-col items-center justify-center tabular-nums hover:bg-surface-container-low">21</button>
+          <button type="button" data-day="22" class="cal-day h-11 rounded-md bg-surface text-on-surface font-body text-body-md flex flex-col items-center justify-center tabular-nums hover:bg-surface-container-low">22</button>
+          <button type="button" data-day="23" class="cal-day h-11 rounded-md bg-surface text-on-surface font-body text-body-md flex flex-col items-center justify-center tabular-nums hover:bg-surface-container-low">23</button>
+          <button type="button" data-day="24" class="cal-day h-11 rounded-md bg-surface text-on-surface font-body text-body-md flex flex-col items-center justify-center tabular-nums hover:bg-surface-container-low">24</button>
+          <button type="button" data-day="25" class="cal-day h-11 rounded-md bg-surface text-on-surface font-body text-body-md flex flex-col items-center justify-center tabular-nums hover:bg-surface-container-low">25</button>
+          <button type="button" data-day="26" class="cal-day h-11 rounded-md bg-surface text-on-surface font-body text-body-md flex flex-col items-center justify-center tabular-nums hover:bg-surface-container-low">26</button>
+          <button type="button" data-day="27" class="cal-day h-11 rounded-md bg-surface text-on-surface font-body text-body-md flex flex-col items-center justify-center tabular-nums hover:bg-surface-container-low">27</button>
+
+          <button type="button" data-day="28" class="cal-day h-11 rounded-md bg-surface text-on-surface font-body text-body-md flex flex-col items-center justify-center tabular-nums hover:bg-surface-container-low">28</button>
+          <button type="button" data-day="29" class="cal-day h-11 rounded-md bg-surface text-on-surface font-body text-body-md flex flex-col items-center justify-center tabular-nums hover:bg-surface-container-low">29</button>
+          <button type="button" data-day="30" class="cal-day h-11 rounded-md bg-surface text-on-surface font-body text-body-md flex flex-col items-center justify-center tabular-nums hover:bg-surface-container-low">30</button>
+          <button type="button" data-day="31" class="cal-day h-11 rounded-md bg-surface text-on-surface font-body text-body-md flex flex-col items-center justify-center tabular-nums hover:bg-surface-container-low">31</button>
+        </div>
+
+        <!-- Legend -->
+        <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-3.5 h-3.5 rounded-sm bg-primary inline-block" aria-hidden="true"></span>
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Días de regla</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-3.5 h-3.5 rounded-sm bg-secondary-container border border-secondary inline-block" aria-hidden="true"></span>
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Visita médica</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-on-surface-variant inline-block" aria-hidden="true"></span>
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Anotación</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Anotación diaria -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="note-heading" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Anotación · 10 de diciembre</h2>
+          <span id="note-status" class="font-label text-label-sm text-secondary hidden" data-design-text-token="label-sm">Guardada</span>
+        </div>
+        <label for="daily-note" class="sr-only">Anotación diaria</label>
+        <textarea id="daily-note" rows="3" class="w-full rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-md p-gutter-sm focus:border-primary focus:ring-primary" placeholder="Escribe cómo te sentiste hoy, qué te ayudó o cualquier detalle que quieras recordar...">Dormí 7 horas y salí a caminar 20 minutos. Sin molestias fuertes hoy.</textarea>
+        <div class="flex justify-end">
+          <!-- COMPONENT: button-secondary -->
+          <button id="save-note-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center min-h-11 px-gutter-md py-gutter-xs rounded-md bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Guardar anotación</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Visitas médicas -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Visitas médicas</h2>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">1 programada</span>
+        </div>
+
+        <article class="bg-secondary-container border border-secondary rounded-lg p-gutter-md flex items-start gap-gutter-md">
+          <span class="material-symbols-outlined text-title-lg text-on-secondary-container shrink-0" aria-hidden="true">medical_services</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-secondary-container tabular-nums" data-design-text-token="label-md">Miércoles, 16 de diciembre · 10:30</span>
+            <h3 class="font-title text-title-md text-on-secondary-container" data-design-text-token="title-md">Revisión anual con Dra. Elena Ruiz</h3>
+            <p class="font-body text-body-md text-on-secondary-container" data-design-text-token="body-md">Recordar llevar notas de los últimos tres meses.</p>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Navegación principal" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-surface-container-lowest border-t border-outline-variant z-20">
+      <div class="grid grid-cols-3">
+        <a href="../hoy/Hoy.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm min-h-16 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">today</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Hoy</span>
+        </a>
+        <a href="../calendario/Calendario.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm min-h-16 text-primary">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">calendar_month</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Calendario</span>
+        </a>
+        <a href="../compartir/Compartir.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm min-h-16 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Compartir</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var days = document.querySelectorAll('.cal-day');
+      var noteHeading = document.getElementById('note-heading');
+      var dailyNote = document.getElementById('daily-note');
+      var saveBtn = document.getElementById('save-note-btn');
+      var noteStatus = document.getElementById('note-status');
+
+      var notes = {
+        '1': 'Primer día de regla. Descansé por la tarde y tomé algo caliente.',
+        '8': 'Buen nivel de energía, caminata suave.',
+        '10': 'Dormí 7 horas y salí a caminar 20 minutos. Sin molestias fuertes hoy.',
+        '16': 'Visita médica por la mañana con la Dra. Elena Ruiz.'
+      };
+      var activeDay = '10';
+
+      days.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeDay = btn.getAttribute('data-day');
+          noteHeading.textContent = 'Anotación · ' + activeDay + ' de diciembre';
+          dailyNote.value = notes[activeDay] || '';
+          noteStatus.classList.add('hidden');
+        });
+      });
+
+      saveBtn.addEventListener('click', function () {
+        notes[activeDay] = dailyNote.value;
+        noteStatus.classList.remove('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

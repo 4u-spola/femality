@@ -1,0 +1,6 @@
+{
+  "name": "Femality",
+  "description": "Seguimiento femenino cálido y privado para cada etapa de tu vida, con calendario, registro diario y control total de lo que compartes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

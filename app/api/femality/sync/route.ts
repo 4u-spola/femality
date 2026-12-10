@@ -1,0 +1,240 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { getSupabaseServerClient, isSupabaseConfiguredServer } from '@/lib/supabase-server';
+import type { FemalityState, ShareRecipient } from '@/lib/femality-types';
+
+const RECIPIENTS: ShareRecipient[] = ['Pareja', 'Mamá o Papá', 'Amiga'];
+
+export async function GET(req: NextRequest) {
+  const deviceId = req.nextUrl.searchParams.get('deviceId')?.trim();
+  if (!deviceId) {
+    return NextResponse.json({ error: 'deviceId requerido' }, { status: 400 });
+  }
+
+  if (!isSupabaseConfiguredServer()) {
+    return NextResponse.json({
+      connected: false,
+      provider: 'local',
+      data: null,
+    });
+  }
+
+  const supabase = getSupabaseServerClient(deviceId);
+  if (!supabase) {
+    return NextResponse.json({ connected: false, provider: 'local', data: null });
+  }
+
+  try {
+    const [profileRes, logsRes, calRes, visitsRes, sharesRes] = await Promise.all([
+      supabase
+        .from('femality_profiles')
+        .select('*')
+        .eq('device_id', deviceId)
+        .maybeSingle(),
+      supabase
+        .from('femality_daily_logs')
+        .select('*')
+        .eq('device_id', deviceId),
+      supabase
+        .from('femality_calendar_entries')
+        .select('*')
+        .eq('device_id', deviceId),
+      supabase
+        .from('femality_medical_visits')
+        .select('*')
+        .eq('device_id', deviceId)
+        .order('visit_date', { ascending: true }),
+      supabase
+        .from('femality_share_settings')
+        .select('*')
+        .eq('device_id', deviceId),
+    ]);
+
+    if (!profileRes.data) {
+      return NextResponse.json({ connected: true, provider: 'supabase', data: null });
+    }
+
+    const dailyLogs: FemalityState['dailyLogs'] = {};
+    for (const row of logsRes.data ?? []) {
+      dailyLogs[`${row.log_date}__${row.stage_mode}`] = {
+        moods: Array.isArray(row.moods) ? row.moods : [],
+        symptoms: Array.isArray(row.symptoms) ? row.symptoms : [],
+      };
+    }
+
+    const periodDays: string[] = [];
+    const notes: Record<string, string> = {};
+    for (const row of calRes.data ?? []) {
+      if (row.is_period_day) periodDays.push(row.entry_date);
+      if (row.note) notes[row.entry_date] = row.note;
+    }
+
+    const shareSettings: FemalityState['shareSettings'] = {
+      Pareja: { fechas: false, toallas: false, tratamientos: false, visitas: false },
+      'Mamá o Papá': { fechas: false, toallas: false, tratamientos: false, visitas: false },
+      Amiga: { fechas: false, toallas: false, tratamientos: false, visitas: false },
+    };
+    for (const row of sharesRes.data ?? []) {
+      if (RECIPIENTS.includes(row.recipient)) {
+        shareSettings[row.recipient as ShareRecipient] = {
+          fechas: Boolean(row.share_fechas),
+          toallas: Boolean(row.share_toallas),
+          tratamientos: Boolean(row.share_tratamientos),
+          visitas: Boolean(row.share_visitas),
+        };
+      }
+    }
+
+    const state: Partial<FemalityState> = {
+      deviceId,
+      stage: profileRes.data.stage,
+      contraceptiveReminder: Boolean(profileRes.data.contraceptive_reminder),
+      contraceptiveNextDate: profileRes.data.contraceptive_next_date,
+      padBrand: profileRes.data.pad_brand,
+      padDetails: profileRes.data.pad_details,
+      padWings: Boolean(profileRes.data.pad_wings),
+      reliefTreatments: profileRes.data.relief_treatments ?? [],
+      dailyLogs,
+      periodDays,
+      notes,
+      medicalVisits: (visitsRes.data ?? []).map((v) => ({
+        id: v.id,
+        date: v.visit_date,
+        displayDatetime: v.display_datetime,
+        title: v.title,
+        notes: v.notes ?? '',
+      })),
+      shareSettings,
+      updatedAt: profileRes.data.updated_at,
+    };
+
+    return NextResponse.json({
+      connected: true,
+      provider: 'supabase',
+      data: state,
+    });
+  } catch (err) {
+    console.error('Supabase GET /api/femality/sync error:', err);
+    return NextResponse.json({ error: 'No se pudo consultar Supabase' }, { status: 500 });
+  }
+}
+
+export async function POST(req: NextRequest) {
+  try {
+    const body = (await req.json()) as { state?: FemalityState };
+    const state = body.state;
+
+    if (!state || !state.deviceId) {
+      return NextResponse.json({ error: 'Estado inválido' }, { status: 400 });
+    }
+
+    if (!isSupabaseConfiguredServer()) {
+      return NextResponse.json({
+        connected: false,
+        provider: 'local',
+        synced: false,
+      });
+    }
+
+    const supabase = getSupabaseServerClient(state.deviceId);
+    if (!supabase) {
+      return NextResponse.json({ connected: false, provider: 'local', synced: false });
+    }
+
+    // 1. Upsert profile
+    const { error: profileErr } = await supabase.from('femality_profiles').upsert(
+      {
+        device_id: state.deviceId,
+        stage: state.stage,
+        contraceptive_reminder: state.contraceptiveReminder,
+        contraceptive_next_date: state.contraceptiveNextDate,
+        pad_brand: state.padBrand,
+        pad_details: state.padDetails,
+        pad_wings: state.padWings,
+        relief_treatments: state.reliefTreatments,
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: 'device_id' }
+    );
+    if (profileErr) throw profileErr;
+
+    // 2. Upsert daily logs
+    const logRows = Object.entries(state.dailyLogs).map(([key, val]) => {
+      const [log_date, stage_mode] = key.split('__');
+      return {
+        device_id: state.deviceId,
+        log_date,
+        stage_mode: stage_mode || 'ciclo-regular',
+        moods: val.moods,
+        symptoms: val.symptoms,
+        updated_at: new Date().toISOString(),
+      };
+    });
+    if (logRows.length > 0) {
+      const { error: logsErr } = await supabase
+        .from('femality_daily_logs')
+        .upsert(logRows, { onConflict: 'device_id,log_date,stage_mode' });
+      if (logsErr) throw logsErr;
+    }
+
+    // 3. Upsert calendar entries (period days + notes)
+    const allDates = new Set<string>([
+      ...state.periodDays,
+      ...Object.keys(state.notes),
+    ]);
+    const calRows = Array.from(allDates).map((entry_date) => ({
+      device_id: state.deviceId,
+      entry_date,
+      is_period_day: state.periodDays.includes(entry_date),
+      note: state.notes[entry_date] ?? '',
+      updated_at: new Date().toISOString(),
+    }));
+    if (calRows.length > 0) {
+      const { error: calErr } = await supabase
+        .from('femality_calendar_entries')
+        .upsert(calRows, { onConflict: 'device_id,entry_date' });
+      if (calErr) throw calErr;
+    }
+
+    // 4. Sync medical visits
+    await supabase
+      .from('femality_medical_visits')
+      .delete()
+      .eq('device_id', state.deviceId);
+    if (state.medicalVisits.length > 0) {
+      const { error: visitsErr } = await supabase.from('femality_medical_visits').insert(
+        state.medicalVisits.map((v) => ({
+          device_id: state.deviceId,
+          visit_date: v.date,
+          display_datetime: v.displayDatetime,
+          title: v.title,
+          notes: v.notes,
+        }))
+      );
+      if (visitsErr) throw visitsErr;
+    }
+
+    // 5. Upsert share settings
+    const shareRows = RECIPIENTS.map((recipient) => ({
+      device_id: state.deviceId,
+      recipient,
+      share_fechas: state.shareSettings[recipient]?.fechas ?? false,
+      share_toallas: state.shareSettings[recipient]?.toallas ?? false,
+      share_tratamientos: state.shareSettings[recipient]?.tratamientos ?? false,
+      share_visitas: state.shareSettings[recipient]?.visitas ?? false,
+      updated_at: new Date().toISOString(),
+    }));
+    const { error: shareErr } = await supabase
+      .from('femality_share_settings')
+      .upsert(shareRows, { onConflict: 'device_id,recipient' });
+    if (shareErr) throw shareErr;
+
+    return NextResponse.json({
+      connected: true,
+      provider: 'supabase',
+      synced: true,
+    });
+  } catch (err) {
+    console.error('Supabase POST /api/femality/sync error:', err);
+    return NextResponse.json({ error: 'No se pudo sincronizar con Supabase' }, { status: 500 });
+  }
+}

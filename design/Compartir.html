@@ -1,0 +1,407 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compartir — Femality</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ea01579edff5549e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#983E23',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#B85538',
+        'on-primary-container': '#FFF8F6',
+        'primary-tint': '#FFEDE8',
+        'on-primary-tint': '#5F1500',
+        'secondary': '#48654D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#C7E8C9',
+        'on-secondary-container': '#1A3621',
+        'tertiary': '#6F5A54',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FDF9F3',
+        'on-background': '#1C1C18',
+        'surface': '#FDF9F3',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F7F3ED',
+        'surface-container': '#F1EDE7',
+        'surface-container-high': '#EBE8E2',
+        'on-surface': '#1C1C18',
+        'on-surface-variant': '#56423D',
+        'outline': '#89726C',
+        'outline-variant': '#DCC0B9',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Alegreya"', 'sans-serif'],
+        'headline': ['"Alegreya"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col pb-24">
+
+    <!-- Top App Shell Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-sm border-b border-outline-variant bg-surface">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary-tint text-primary" aria-hidden="true">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">spa</span>
+        </span>
+        <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Femality</span>
+      </div>
+      <a href="../elegir-etapa/ElegirMiEtapa.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-label-lg text-primary" aria-hidden="true">tune</span>
+        <span data-design-text-token="label-md">Mi etapa</span>
+      </a>
+    </header>
+
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Heading & Privacy Guarantee -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h1 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Compartir</h1>
+        <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+          Tú decides qué compartes y con quién. Todo está apagado por defecto.
+        </p>
+      </section>
+
+      <!-- People List -->
+      <section class="flex flex-col gap-gutter-md">
+
+        <!-- 1. Pareja -->
+        <!-- COMPONENT: card-action -->
+        <article data-person="Pareja" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="person-card bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-primary-tint text-primary" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-md">favorite</span>
+              </span>
+              <div>
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Pareja</h2>
+                <p class="person-status font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Nada compartido</p>
+              </div>
+            </div>
+          </header>
+
+          <div class="flex flex-col gap-gutter-xs divide-y divide-outline-variant">
+            <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between gap-gutter-md min-h-12 py-gutter-xs cursor-pointer">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Fechas del ciclo</span>
+              <button type="button" role="switch" aria-checked="false" data-key="fechas" class="share-toggle relative inline-flex shrink-0 items-center w-14 h-8 rounded-full bg-surface-container-high border border-outline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="inline-block w-6 h-6 rounded-full bg-on-surface-variant transform translate-x-1 transition-transform duration-state-change"></span>
+              </button>
+            </label>
+
+            <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between gap-gutter-md min-h-12 py-gutter-xs cursor-pointer">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Marca de toallas higiénicas</span>
+              <button type="button" role="switch" aria-checked="false" data-key="toallas" class="share-toggle relative inline-flex shrink-0 items-center w-14 h-8 rounded-full bg-surface-container-high border border-outline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="inline-block w-6 h-6 rounded-full bg-on-surface-variant transform translate-x-1 transition-transform duration-state-change"></span>
+              </button>
+            </label>
+
+            <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between gap-gutter-md min-h-12 py-gutter-xs cursor-pointer">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Tratamientos que le alivian</span>
+              <button type="button" role="switch" aria-checked="false" data-key="tratamientos" class="share-toggle relative inline-flex shrink-0 items-center w-14 h-8 rounded-full bg-surface-container-high border border-outline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="inline-block w-6 h-6 rounded-full bg-on-surface-variant transform translate-x-1 transition-transform duration-state-change"></span>
+              </button>
+            </label>
+
+            <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between gap-gutter-md min-h-12 py-gutter-xs cursor-pointer">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Visitas médicas</span>
+              <button type="button" role="switch" aria-checked="false" data-key="visitas" class="share-toggle relative inline-flex shrink-0 items-center w-14 h-8 rounded-full bg-surface-container-high border border-outline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="inline-block w-6 h-6 rounded-full bg-on-surface-variant transform translate-x-1 transition-transform duration-state-change"></span>
+              </button>
+            </label>
+          </div>
+
+          <footer class="pt-gutter-xs">
+            <button type="button" class="preview-person-btn w-full inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-md rounded-md bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              <span data-design-text-token="label-lg">Ver como esta persona</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- 2. Mamá o Papá -->
+        <!-- COMPONENT: card-action -->
+        <article data-person="Mamá o Papá" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="person-card bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-secondary-container text-on-secondary-container" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-md">home</span>
+              </span>
+              <div>
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Mamá o Papá</h2>
+                <p class="person-status font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Nada compartido</p>
+              </div>
+            </div>
+          </header>
+
+          <div class="flex flex-col gap-gutter-xs divide-y divide-outline-variant">
+            <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between gap-gutter-md min-h-12 py-gutter-xs cursor-pointer">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Fechas del ciclo</span>
+              <button type="button" role="switch" aria-checked="false" data-key="fechas" class="share-toggle relative inline-flex shrink-0 items-center w-14 h-8 rounded-full bg-surface-container-high border border-outline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="inline-block w-6 h-6 rounded-full bg-on-surface-variant transform translate-x-1 transition-transform duration-state-change"></span>
+              </button>
+            </label>
+
+            <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between gap-gutter-md min-h-12 py-gutter-xs cursor-pointer">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Marca de toallas higiénicas</span>
+              <button type="button" role="switch" aria-checked="false" data-key="toallas" class="share-toggle relative inline-flex shrink-0 items-center w-14 h-8 rounded-full bg-surface-container-high border border-outline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="inline-block w-6 h-6 rounded-full bg-on-surface-variant transform translate-x-1 transition-transform duration-state-change"></span>
+              </button>
+            </label>
+
+            <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between gap-gutter-md min-h-12 py-gutter-xs cursor-pointer">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Tratamientos que le alivian</span>
+              <button type="button" role="switch" aria-checked="false" data-key="tratamientos" class="share-toggle relative inline-flex shrink-0 items-center w-14 h-8 rounded-full bg-surface-container-high border border-outline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="inline-block w-6 h-6 rounded-full bg-on-surface-variant transform translate-x-1 transition-transform duration-state-change"></span>
+              </button>
+            </label>
+
+            <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between gap-gutter-md min-h-12 py-gutter-xs cursor-pointer">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Visitas médicas</span>
+              <button type="button" role="switch" aria-checked="false" data-key="visitas" class="share-toggle relative inline-flex shrink-0 items-center w-14 h-8 rounded-full bg-surface-container-high border border-outline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="inline-block w-6 h-6 rounded-full bg-on-surface-variant transform translate-x-1 transition-transform duration-state-change"></span>
+              </button>
+            </label>
+          </div>
+
+          <footer class="pt-gutter-xs">
+            <button type="button" class="preview-person-btn w-full inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-md rounded-md bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              <span data-design-text-token="label-lg">Ver como esta persona</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- 3. Amiga -->
+        <!-- COMPONENT: card-action -->
+        <article data-person="Amiga" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="person-card bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-primary-tint text-primary" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-md">group</span>
+              </span>
+              <div>
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Amiga</h2>
+                <p class="person-status font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Nada compartido</p>
+              </div>
+            </div>
+          </header>
+
+          <div class="flex flex-col gap-gutter-xs divide-y divide-outline-variant">
+            <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between gap-gutter-md min-h-12 py-gutter-xs cursor-pointer">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Fechas del ciclo</span>
+              <button type="button" role="switch" aria-checked="false" data-key="fechas" class="share-toggle relative inline-flex shrink-0 items-center w-14 h-8 rounded-full bg-surface-container-high border border-outline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="inline-block w-6 h-6 rounded-full bg-on-surface-variant transform translate-x-1 transition-transform duration-state-change"></span>
+              </button>
+            </label>
+
+            <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between gap-gutter-md min-h-12 py-gutter-xs cursor-pointer">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Marca de toallas higiénicas</span>
+              <button type="button" role="switch" aria-checked="false" data-key="toallas" class="share-toggle relative inline-flex shrink-0 items-center w-14 h-8 rounded-full bg-surface-container-high border border-outline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="inline-block w-6 h-6 rounded-full bg-on-surface-variant transform translate-x-1 transition-transform duration-state-change"></span>
+              </button>
+            </label>
+
+            <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between gap-gutter-md min-h-12 py-gutter-xs cursor-pointer">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Tratamientos que le alivian</span>
+              <button type="button" role="switch" aria-checked="false" data-key="tratamientos" class="share-toggle relative inline-flex shrink-0 items-center w-14 h-8 rounded-full bg-surface-container-high border border-outline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="inline-block w-6 h-6 rounded-full bg-on-surface-variant transform translate-x-1 transition-transform duration-state-change"></span>
+              </button>
+            </label>
+
+            <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between gap-gutter-md min-h-12 py-gutter-xs cursor-pointer">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Visitas médicas</span>
+              <button type="button" role="switch" aria-checked="false" data-key="visitas" class="share-toggle relative inline-flex shrink-0 items-center w-14 h-8 rounded-full bg-surface-container-high border border-outline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="inline-block w-6 h-6 rounded-full bg-on-surface-variant transform translate-x-1 transition-transform duration-state-change"></span>
+              </button>
+            </label>
+          </div>
+
+          <footer class="pt-gutter-xs">
+            <button type="button" class="preview-person-btn w-full inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-md rounded-md bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              <span data-design-text-token="label-lg">Ver como esta persona</span>
+            </button>
+          </footer>
+        </article>
+
+      </section>
+
+    </main>
+
+    <!-- Preview Modal ("Ver como esta persona") -->
+    <div id="preview-modal" role="dialog" aria-modal="true" aria-labelledby="preview-title" class="hidden fixed inset-0 z-30 bg-on-surface/50 flex items-end justify-center p-gutter-md">
+      <div class="w-full max-w-md bg-surface rounded-xl border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="preview-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Vista previa</h2>
+          <button id="close-modal-btn" type="button" aria-label="Cerrar vista previa" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div id="preview-body" class="flex flex-col gap-gutter-sm"></div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Navegación principal" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-surface-container-lowest border-t border-outline-variant z-20">
+      <div class="grid grid-cols-3">
+        <a href="../hoy/Hoy.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm min-h-16 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">today</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Hoy</span>
+        </a>
+        <a href="../calendario/Calendario.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm min-h-16 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Calendario</span>
+        </a>
+        <a href="../compartir/Compartir.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm min-h-16 text-primary">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">group</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Compartir</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var sampleDetails = {
+        fechas: { title: 'Fechas del ciclo', text: 'Última regla: 1–5 de diciembre. Próxima estimada: 25 de diciembre.' },
+        toallas: { title: 'Marca de toallas higiénicas', text: 'Algodón orgánico sin fragancia · Flujo medio (paquete verde).' },
+        tratamientos: { title: 'Tratamientos que le alivian', text: 'Bolsa de agua tibia e infusión de manzanilla o salvia.' },
+        visitas: { title: 'Visitas médicas', text: 'Miércoles 16 de diciembre · 10:30 · Dra. Elena Ruiz.' }
+      };
+
+      var cards = document.querySelectorAll('.person-card');
+      cards.forEach(function (card) {
+        var toggles = card.querySelectorAll('.share-toggle');
+        var statusEl = card.querySelector('.person-status');
+
+        function updateStatus() {
+          var count = 0;
+          toggles.forEach(function (t) {
+            if (t.getAttribute('aria-checked') === 'true') count++;
+          });
+          statusEl.textContent = count === 0 ? 'Nada compartido' : count + (count === 1 ? ' dato compartido' : ' datos compartidos');
+        }
+
+        toggles.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var on = btn.getAttribute('aria-checked') === 'true';
+            var next = !on;
+            btn.setAttribute('aria-checked', next ? 'true' : 'false');
+            var thumb = btn.querySelector('span');
+            if (next) {
+              btn.className = 'share-toggle relative inline-flex shrink-0 items-center w-14 h-8 rounded-full bg-secondary border border-secondary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary';
+              thumb.className = 'inline-block w-6 h-6 rounded-full bg-on-secondary transform translate-x-7 transition-transform duration-state-change';
+            } else {
+              btn.className = 'share-toggle relative inline-flex shrink-0 items-center w-14 h-8 rounded-full bg-surface-container-high border border-outline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+              thumb.className = 'inline-block w-6 h-6 rounded-full bg-on-surface-variant transform translate-x-1 transition-transform duration-state-change';
+            }
+            updateStatus();
+          });
+        });
+
+        var previewBtn = card.querySelector('.preview-person-btn');
+        previewBtn.addEventListener('click', function () {
+          var person = card.getAttribute('data-person');
+          document.getElementById('preview-title').textContent = 'Así lo ve: ' + person;
+          var body = document.getElementById('preview-body');
+          body.innerHTML = '';
+
+          var activeKeys = [];
+          toggles.forEach(function (t) {
+            if (t.getAttribute('aria-checked') === 'true') {
+              activeKeys.push(t.getAttribute('data-key'));
+            }
+          });
+
+          if (activeKeys.length === 0) {
+            var emptyBox = document.createElement('div');
+            emptyBox.className = 'p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant';
+            emptyBox.innerHTML = '<p class="font-body text-body-md text-on-surface">Ahora mismo no compartes ningún dato con <strong>' + person + '</strong>. Todo sigue privado.</p>';
+            body.appendChild(emptyBox);
+          } else {
+            activeKeys.forEach(function (k) {
+              var item = sampleDetails[k];
+              var row = document.createElement('div');
+              row.className = 'p-gutter-md rounded-lg bg-secondary-container border border-secondary';
+              row.innerHTML = '<h3 class="font-title text-title-md text-on-secondary-container">' + item.title + '</h3><p class="font-body text-body-md text-on-secondary-container">' + item.text + '</p>';
+              body.appendChild(row);
+            });
+          }
+
+          document.getElementById('preview-modal').classList.remove('hidden');
+        });
+      });
+
+      document.getElementById('close-modal-btn').addEventListener('click', function () {
+        document.getElementById('preview-modal').classList.add('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

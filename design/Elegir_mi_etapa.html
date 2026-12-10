@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elegir mi etapa — Femality</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ea01579edff5549e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#983E23',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#B85538',
+        'on-primary-container': '#FFF8F6',
+        'primary-tint': '#FFEDE8',
+        'on-primary-tint': '#5F1500',
+        'secondary': '#48654D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#C7E8C9',
+        'on-secondary-container': '#1A3621',
+        'tertiary': '#6F5A54',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FDF9F3',
+        'on-background': '#1C1C18',
+        'surface': '#FDF9F3',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F7F3ED',
+        'surface-container': '#F1EDE7',
+        'surface-container-high': '#EBE8E2',
+        'on-surface': '#1C1C18',
+        'on-surface-variant': '#56423D',
+        'outline': '#89726C',
+        'outline-variant': '#DCC0B9',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Alegreya"', 'sans-serif'],
+        'headline': ['"Alegreya"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col justify-between px-page-margin py-gutter-lg gap-gutter-lg">
+
+    <header class="flex flex-col gap-gutter-sm pt-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary-tint text-primary" aria-hidden="true">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">spa</span>
+          </span>
+          <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Femality</span>
+        </div>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Sin anuncios ni pagos</span>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs pt-gutter-sm">
+        <h1 class="font-display text-display-lg-mobile text-on-surface text-balance" data-design-text-token="display-lg-mobile">
+          Cada etapa, a tu manera
+        </h1>
+        <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+          Elige en qué momento te encuentras hoy. Puedes cambiarlo cuando lo necesites.
+        </p>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-md">
+      <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Elegir mi etapa</h2>
+
+      <div id="stage-grid" class="grid grid-cols-1 gap-gutter-sm" role="radiogroup" aria-label="Etapas de vida">
+        <!-- 1. Primeros ciclos -->
+        <div role="radio" aria-checked="false" tabindex="0" data-stage="primeros-ciclos" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="stage-card bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md cursor-pointer hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+          <span class="inline-flex shrink-0 items-center justify-center w-12 h-12 rounded-full bg-primary-tint text-primary" aria-hidden="true">
+            <span class="material-symbols-outlined text-title-lg">eco</span>
+          </span>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Primeros ciclos</h3>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Conocer tu ritmo con calma y sin tabúes</p>
+          </div>
+          <span class="stage-check material-symbols-outlined text-title-lg text-outline" aria-hidden="true">radio_button_unchecked</span>
+        </div>
+
+        <!-- 2. Ciclo regular (seleccionado por defecto para mostrar el estado activo) -->
+        <div role="radio" aria-checked="true" tabindex="0" data-stage="ciclo-regular" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="stage-card bg-primary-tint border-2 border-primary rounded-lg p-gutter-md flex items-center gap-gutter-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+          <span class="inline-flex shrink-0 items-center justify-center w-12 h-12 rounded-full bg-primary text-on-primary" aria-hidden="true">
+            <span class="material-symbols-outlined text-title-lg">autorenew</span>
+          </span>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-title text-title-lg text-on-primary-tint" data-design-text-token="title-lg">Ciclo regular</h3>
+            <p class="font-body text-body-md text-on-primary-tint" data-design-text-token="body-md">Seguimiento mensual claro y sin presiones</p>
+          </div>
+          <span class="stage-check material-symbols-outlined text-title-lg text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        </div>
+
+        <!-- 3. Embarazo -->
+        <div role="radio" aria-checked="false" tabindex="0" data-stage="embarazo" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="stage-card bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md cursor-pointer hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+          <span class="inline-flex shrink-0 items-center justify-center w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container" aria-hidden="true">
+            <span class="material-symbols-outlined text-title-lg">favorite</span>
+          </span>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Embarazo</h3>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Cuidados diarios, ánimo y visitas médicas</p>
+          </div>
+          <span class="stage-check material-symbols-outlined text-title-lg text-outline" aria-hidden="true">radio_button_unchecked</span>
+        </div>
+
+        <!-- 4. Posparto -->
+        <div role="radio" aria-checked="false" tabindex="0" data-stage="posparto" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="stage-card bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md cursor-pointer hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+          <span class="inline-flex shrink-0 items-center justify-center w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container" aria-hidden="true">
+            <span class="material-symbols-outlined text-title-lg">nest_eco_leaf</span>
+          </span>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Posparto</h3>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Recuperación, descanso y apoyo cercano</p>
+          </div>
+          <span class="stage-check material-symbols-outlined text-title-lg text-outline" aria-hidden="true">radio_button_unchecked</span>
+        </div>
+
+        <!-- 5. Perimenopausia -->
+        <div role="radio" aria-checked="false" tabindex="0" data-stage="perimenopausia" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="stage-card bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md cursor-pointer hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+          <span class="inline-flex shrink-0 items-center justify-center w-12 h-12 rounded-full bg-primary-tint text-primary" aria-hidden="true">
+            <span class="material-symbols-outlined text-title-lg">wb_twilight</span>
+          </span>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Perimenopausia</h3>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Cambios de ritmo, síntomas y equilibrio</p>
+          </div>
+          <span class="stage-check material-symbols-outlined text-title-lg text-outline" aria-hidden="true">radio_button_unchecked</span>
+        </div>
+
+        <!-- 6. Menopausia -->
+        <div role="radio" aria-checked="false" tabindex="0" data-stage="menopausia" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="stage-card bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md cursor-pointer hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+          <span class="inline-flex shrink-0 items-center justify-center w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container" aria-hidden="true">
+            <span class="material-symbols-outlined text-title-lg">wb_sunny</span>
+          </span>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Menopausia</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-balance" data-design-text-token="body-md">Bienestar diario, descanso y alivio</p>
+          </div>
+          <span class="stage-check material-symbols-outlined text-title-lg text-outline" aria-hidden="true">radio_button_unchecked</span>
+        </div>
+      </div>
+    </main>
+
+    <footer class="flex flex-col gap-gutter-sm pt-gutter-sm">
+      <div class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-md bg-surface-container-low">
+        <span class="material-symbols-outlined text-title-md text-secondary shrink-0" aria-hidden="true">lock</span>
+        <p class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">
+          Tus datos son tuyos. Tú decides qué compartes y con quién.
+        </p>
+      </div>
+
+      <!-- COMPONENT: button-primary -->
+      <a href="../hoy/Hoy.html" id="continue-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center min-h-12 px-gutter-lg py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface transition-colors duration-state-change">
+        <span id="continue-label" data-design-text-token="label-lg">Continuar con Ciclo regular</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var cards = document.querySelectorAll('.stage-card');
+      var continueLabel = document.getElementById('continue-label');
+      var stageNames = {
+        'primeros-ciclos': 'Primeros ciclos',
+        'ciclo-regular': 'Ciclo regular',
+        'embarazo': 'Embarazo',
+        'posparto': 'Posparto',
+        'perimenopausia': 'Perimenopausia',
+        'menopausia': 'Menopausia'
+      };
+
+      function selectCard(selected) {
+        cards.forEach(function (card) {
+          var isSelected = card === selected;
+          card.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+          var title = card.querySelector('h3');
+          var desc = card.querySelector('p');
+          var check = card.querySelector('.stage-check');
+
+          if (isSelected) {
+            card.className = 'stage-card bg-primary-tint border-2 border-primary rounded-lg p-gutter-md flex items-center gap-gutter-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change';
+            title.className = 'font-title text-title-lg text-on-primary-tint';
+            desc.className = 'font-body text-body-md text-on-primary-tint';
+            check.textContent = 'check_circle';
+            check.className = 'stage-check material-symbols-outlined text-title-lg text-primary';
+            check.style.fontVariationSettings = "'FILL' 1";
+          } else {
+            card.className = 'stage-card bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md cursor-pointer hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change';
+            title.className = 'font-title text-title-lg text-on-surface';
+            desc.className = 'font-body text-body-md text-on-surface-variant';
+            check.textContent = 'radio_button_unchecked';
+            check.className = 'stage-check material-symbols-outlined text-title-lg text-outline';
+            check.style.fontVariationSettings = "'FILL' 0";
+          }
+        });
+
+        var key = selected.getAttribute('data-stage');
+        continueLabel.textContent = 'Continuar con ' + stageNames[key];
+        try {
+          localStorage.setItem('femality_stage', key);
+        } catch (e) {}
+      }
+
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          selectCard(card);
+        });
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectCard(card);
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

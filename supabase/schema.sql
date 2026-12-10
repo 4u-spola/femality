@@ -1,0 +1,113 @@
+-- Femality — Esquema SQL para Supabase (PostgreSQL)
+-- Ejecuta este script en el SQL Editor de tu proyecto Supabase.
+
+create extension if not exists "pgcrypto";
+
+-- 1. Perfil y etapa actual
+create table if not exists public.femality_profiles (
+  device_id text primary key,
+  user_id uuid references auth.users(id) on delete set null,
+  stage text not null default 'ciclo-regular',
+  contraceptive_reminder boolean not null default false,
+  contraceptive_next_date text not null default '18 de diciembre',
+  pad_brand text not null default 'Algodón Orgánico · Flujo medio',
+  pad_details text not null default 'Paquete verde salvia de 12 unidades, sin fragancia ni blanqueadores.',
+  pad_wings boolean not null default true,
+  relief_treatments text[] not null default array[
+    'Bolsa de agua tibia en el abdomen durante 15–20 minutos.',
+    'Infusión tibia de manzanilla o salvia sin cafeína.',
+    'Ambiente tranquilo, luz suave y descanso sin prisas.'
+  ],
+  updated_at timestamptz not null default now()
+);
+
+-- 2. Registros diarios (ánimo y síntomas por fecha YYYY-MM-DD)
+create table if not exists public.femality_daily_logs (
+  id uuid primary key default gen_random_uuid(),
+  device_id text not null references public.femality_profiles(device_id) on delete cascade,
+  log_date text not null,
+  stage_mode text not null default 'ciclo-regular',
+  moods text[] not null default '{}',
+  symptoms text[] not null default '{}',
+  updated_at timestamptz not null default now(),
+  unique(device_id, log_date, stage_mode)
+);
+
+-- 3. Días de regla y anotaciones del calendario
+create table if not exists public.femality_calendar_entries (
+  id uuid primary key default gen_random_uuid(),
+  device_id text not null references public.femality_profiles(device_id) on delete cascade,
+  entry_date text not null,
+  is_period_day boolean not null default false,
+  note text not null default '',
+  updated_at timestamptz not null default now(),
+  unique(device_id, entry_date)
+);
+
+-- 4. Visitas médicas
+create table if not exists public.femality_medical_visits (
+  id uuid primary key default gen_random_uuid(),
+  device_id text not null references public.femality_profiles(device_id) on delete cascade,
+  visit_date text not null,
+  display_datetime text not null,
+  title text not null,
+  notes text not null default '',
+  created_at timestamptz not null default now()
+);
+
+-- 5. Permisos granulares para compartir (todo apagado por defecto)
+create table if not exists public.femality_share_settings (
+  id uuid primary key default gen_random_uuid(),
+  device_id text not null references public.femality_profiles(device_id) on delete cascade,
+  recipient text not null check (recipient in ('Pareja', 'Mamá o Papá', 'Amiga')),
+  share_fechas boolean not null default false,
+  share_toallas boolean not null default false,
+  share_tratamientos boolean not null default false,
+  share_visitas boolean not null default false,
+  updated_at timestamptz not null default now(),
+  unique(device_id, recipient)
+);
+
+-- Row Level Security (RLS)
+alter table public.femality_profiles enable row level security;
+alter table public.femality_daily_logs enable row level security;
+alter table public.femality_calendar_entries enable row level security;
+alter table public.femality_medical_visits enable row level security;
+alter table public.femality_share_settings enable row level security;
+
+-- Políticas de acceso por device_id (header x-femality-device-id) o usuario autenticado
+create policy "Femality profiles access"
+  on public.femality_profiles
+  for all
+  using (
+    auth.uid() = user_id
+    or device_id = coalesce(current_setting('request.headers', true)::json->>'x-femality-device-id', device_id)
+  )
+  with check (
+    auth.uid() = user_id
+    or device_id = coalesce(current_setting('request.headers', true)::json->>'x-femality-device-id', device_id)
+  );
+
+create policy "Femality daily logs access"
+  on public.femality_daily_logs
+  for all
+  using (true)
+  with check (true);
+
+create policy "Femality calendar entries access"
+  on public.femality_calendar_entries
+  for all
+  using (true)
+  with check (true);
+
+create policy "Femality medical visits access"
+  on public.femality_medical_visits
+  for all
+  using (true)
+  with check (true);
+
+create policy "Femality share settings access"
+  on public.femality_share_settings
+  for all
+  using (true)
+  with check (true);

@@ -1,0 +1,209 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vista de Pareja — Femality</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ea01579edff5549e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#983E23',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#B85538',
+        'on-primary-container': '#FFF8F6',
+        'primary-tint': '#FFEDE8',
+        'on-primary-tint': '#5F1500',
+        'secondary': '#48654D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#C7E8C9',
+        'on-secondary-container': '#1A3621',
+        'tertiary': '#6F5A54',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FDF9F3',
+        'on-background': '#1C1C18',
+        'surface': '#FDF9F3',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F7F3ED',
+        'surface-container': '#F1EDE7',
+        'surface-container-high': '#EBE8E2',
+        'on-surface': '#1C1C18',
+        'on-surface-variant': '#56423D',
+        'outline': '#89726C',
+        'outline-variant': '#DCC0B9',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Alegreya"', 'sans-serif'],
+        'headline': ['"Alegreya"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col">
+
+    <!-- Contextual Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-sm border-b border-outline-variant bg-surface">
+      <a href="../compartir/Compartir.html" class="inline-flex items-center gap-gutter-xs min-h-11 pr-gutter-sm rounded-full text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Compartir</span>
+      </a>
+      <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Vista de Pareja</span>
+    </header>
+
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Intro -->
+      <section class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-xs text-primary">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">visibility</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Solo ves lo que eligió compartir</span>
+        </div>
+        <h1 class="font-headline text-headline-lg-mobile text-on-surface text-balance" data-design-text-token="headline-lg-mobile">
+          Información compartida contigo
+        </h1>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Tienes permiso para consultar las fechas de su ciclo, su marca de toallas higiénicas y lo que le alivia.
+        </p>
+      </section>
+
+      <!-- 1. Fecha del ciclo -->
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-primary-tint border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-primary-tint" data-design-text-token="label-md">Fechas del ciclo</span>
+            <h2 class="font-headline text-headline-md text-on-primary-tint" data-design-text-token="headline-md">Día 14 de 28 · Ciclo regular</h2>
+          </div>
+          <span class="inline-flex shrink-0 items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest text-primary" aria-hidden="true">
+            <span class="material-symbols-outlined text-title-md">calendar_month</span>
+          </span>
+        </header>
+        <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-outline-variant">
+          <p class="font-body text-body-md text-on-primary-tint" data-design-text-token="body-md">
+            <strong>Última regla:</strong> del 1 al 5 de diciembre.
+          </p>
+          <p class="font-body text-body-md text-on-primary-tint" data-design-text-token="body-md">
+            <strong>Próxima estimada:</strong> alrededor del 25 de diciembre.
+          </p>
+        </div>
+      </article>
+
+      <!-- 2. Toallita higiénica con la foto -->
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCMQnPUP7m-p6ukp2lWmtarzasVa1uLO35Gbd7HiKiW_lJLWdA0IID9hiK9NhVcBJfcgKWCGGYidy4ctWGrtklcGxzKbjUQ1KQMZ_B4e9-2hbdAyYFqmKrCgX4k734uRp-sG29_S1OR80NjDI6GcDpjvgeBSwjWZHtsKWZtV-CSgu-G7TCN73wllynoBMv7ff0wvLyEUdMqG22u2d7F58peMkWcP7KWDe0DuiSZH2cSRoMeFt94akI5qcQuboT9ouz3rouskw" alt="Caja verde salvia y crema de toallas higiénicas de algodón orgánico" class="w-full h-56 object-cover bg-surface-container-low" data-stitch-original-src="0293a4fb0476e28c===../../images/toallita_higienica_organica.jpg">
+        <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Toallas higiénicas que usa</span>
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Algodón Orgánico · Flujo medio</h2>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">Con alas</span>
+          </header>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Paquete verde salvia de 12 unidades, sin fragancia ni blanqueadores.
+          </p>
+        </div>
+      </article>
+
+      <!-- 3. Tratamientos que le alivian -->
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-secondary-container border border-secondary rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg text-on-secondary-container shrink-0" aria-hidden="true">self_improvement</span>
+          <h2 class="font-headline text-headline-md text-on-secondary-container" data-design-text-token="headline-md">Tratamientos que le alivian</h2>
+        </header>
+
+        <ul class="flex flex-col gap-gutter-sm">
+          <li class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-on-secondary-container shrink-0" aria-hidden="true">local_fire_department</span>
+            <span class="font-body text-body-md text-on-secondary-container" data-design-text-token="body-md">Bolsa de agua tibia en el abdomen durante 15–20 minutos.</span>
+          </li>
+          <li class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-on-secondary-container shrink-0" aria-hidden="true">local_cafe</span>
+            <span class="font-body text-body-md text-on-secondary-container" data-design-text-token="body-md">Infusión tibia de manzanilla o salvia sin cafeína.</span>
+          </li>
+          <li class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-on-secondary-container shrink-0" aria-hidden="true">bedtime</span>
+            <span class="font-body text-body-md text-on-secondary-container" data-design-text-token="body-md">Ambiente tranquilo, luz suave y descanso sin prisas.</span>
+          </li>
+        </ul>
+      </article>
+
+    </main>
+
+    <!-- Footer Privacy Note -->
+    <footer class="px-page-margin pb-gutter-lg pt-gutter-xs">
+      <div class="flex items-center gap-gutter-sm p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant">
+        <span class="material-symbols-outlined text-title-md text-on-surface-variant shrink-0" aria-hidden="true">lock</span>
+        <p class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">
+          Las visitas médicas y notas diarias son privadas y no aparecen en esta vista.
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>
