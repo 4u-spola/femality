@@ -8,7 +8,22 @@ export type StageId =
 
 export type ShareRecipient = 'Pareja' | 'Mamá o Papá' | 'Amiga';
 
-export type ShareKey = 'fechas' | 'toallas' | 'tratamientos' | 'visitas';
+export type ShareKey =
+  | 'fechas'
+  | 'toallas'
+  | 'anticonceptivos'
+  | 'tratamientos'
+  | 'visitas';
+
+export const CONTRACEPTIVE_TYPES = [
+  'Pastillas',
+  'Anillo vaginal',
+  'Parche',
+  'DIU',
+  'Inyección',
+  'Implante',
+  'Otro',
+] as const;
 
 export interface StageDefinition {
   id: StageId;
@@ -49,6 +64,11 @@ export interface FemalityState {
   deviceId: string;
   stage: StageId;
   stageConfirmed: boolean;
+  usesContraceptives: boolean;
+  contraceptiveType: string;
+  contraceptiveBrand: string;
+  contraceptiveSchedule: string;
+  contraceptiveNotes: string;
   contraceptiveReminder: boolean;
   contraceptiveNextDate: string;
   dailyLogs: Record<string, DailyLogEntry>; // key: `${date}__${mode}`
@@ -85,7 +105,7 @@ export const STAGES: StageDefinition[] = [
     ],
     symptomsTitle: 'Síntomas físicos',
     symptoms: ['Sin molestias', 'Cólicos leves', 'Dolor de cabeza', 'Hinchazón'],
-    showContraceptiveReminder: false,
+    showContraceptiveReminder: true,
   },
   {
     id: 'ciclo-regular',
@@ -219,6 +239,11 @@ export function createInitialFemalityState(deviceId = 'local-device'): FemalityS
     deviceId,
     stage: 'ciclo-regular',
     stageConfirmed: false,
+    usesContraceptives: false,
+    contraceptiveType: 'Pastillas',
+    contraceptiveBrand: '',
+    contraceptiveSchedule: '',
+    contraceptiveNotes: '',
     contraceptiveReminder: false,
     contraceptiveNextDate: '18 de diciembre',
     dailyLogs: {
@@ -257,18 +282,21 @@ export function createInitialFemalityState(deviceId = 'local-device'): FemalityS
       Pareja: {
         fechas: false,
         toallas: false,
+        anticonceptivos: false,
         tratamientos: false,
         visitas: false,
       },
       'Mamá o Papá': {
         fechas: false,
         toallas: false,
+        anticonceptivos: false,
         tratamientos: false,
         visitas: false,
       },
       Amiga: {
         fechas: false,
         toallas: false,
+        anticonceptivos: false,
         tratamientos: false,
         visitas: false,
       },
@@ -281,6 +309,6 @@ export function createInitialFemalityState(deviceId = 'local-device'): FemalityS
       'Infusión tibia de manzanilla o salvia sin cafeína.',
       'Ambiente tranquilo, luz suave y descanso sin prisas.',
     ],
-    updatedAt: new Date().toISOString(),
+    updatedAt: '2026-12-10T00:00:00.000Z',
   };
 }

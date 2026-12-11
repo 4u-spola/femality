@@ -30,6 +30,14 @@ interface FemalityContextValue {
   setStage: (stage: StageId, confirm?: boolean) => void;
   toggleMood: (dateKey: string, mode: StageId, mood: string) => void;
   toggleSymptom: (dateKey: string, mode: StageId, symptom: string) => void;
+  setUsesContraceptives: (enabled: boolean) => void;
+  updateContraceptiveInfo: (info: {
+    contraceptiveType: string;
+    contraceptiveBrand: string;
+    contraceptiveSchedule: string;
+    contraceptiveNextDate: string;
+    contraceptiveNotes: string;
+  }) => void;
   setContraceptiveReminder: (enabled: boolean) => void;
   saveNote: (dateKey: string, text: string) => void;
   togglePeriodDay: (dateKey: string) => void;
@@ -65,8 +73,18 @@ export function FemalityProvider({ children }: { children: React.ReactNode }) {
           ...prev,
           ...remote,
           shareSettings: {
-            ...prev.shareSettings,
-            ...(remote.shareSettings ?? {}),
+            Pareja: {
+              ...prev.shareSettings.Pareja,
+              ...(remote.shareSettings?.Pareja ?? {}),
+            },
+            'Mamá o Papá': {
+              ...prev.shareSettings['Mamá o Papá'],
+              ...(remote.shareSettings?.['Mamá o Papá'] ?? {}),
+            },
+            Amiga: {
+              ...prev.shareSettings.Amiga,
+              ...(remote.shareSettings?.Amiga ?? {}),
+            },
           },
           dailyLogs: {
             ...prev.dailyLogs,
@@ -171,6 +189,34 @@ export function FemalityProvider({ children }: { children: React.ReactNode }) {
     [commitState]
   );
 
+  const setUsesContraceptives = useCallback(
+    (enabled: boolean) => {
+      commitState((prev) => ({
+        ...prev,
+        usesContraceptives: enabled,
+        contraceptiveReminder: enabled ? prev.contraceptiveReminder : false,
+      }));
+    },
+    [commitState]
+  );
+
+  const updateContraceptiveInfo = useCallback(
+    (info: {
+      contraceptiveType: string;
+      contraceptiveBrand: string;
+      contraceptiveSchedule: string;
+      contraceptiveNextDate: string;
+      contraceptiveNotes: string;
+    }) => {
+      commitState((prev) => ({
+        ...prev,
+        usesContraceptives: true,
+        ...info,
+      }));
+    },
+    [commitState]
+  );
+
   const setContraceptiveReminder = useCallback(
     (enabled: boolean) => {
       commitState((prev) => ({
@@ -255,6 +301,7 @@ export function FemalityProvider({ children }: { children: React.ReactNode }) {
         Pareja: {
           fechas: true,
           toallas: true,
+          anticonceptivos: true,
           tratamientos: true,
           visitas: false,
         },
@@ -271,6 +318,8 @@ export function FemalityProvider({ children }: { children: React.ReactNode }) {
         setStage,
         toggleMood,
         toggleSymptom,
+        setUsesContraceptives,
+        updateContraceptiveInfo,
         setContraceptiveReminder,
         saveNote,
         togglePeriodDay,

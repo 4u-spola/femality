@@ -1,13 +1,9 @@
-const CACHE_NAME = 'femality-pwa-v1';
+const CACHE_NAME = 'femality-pwa-v2';
 const PRECACHE_ASSETS = [
-  '/',
-  '/etapa',
-  '/calendario',
-  '/compartir',
-  '/vista-pareja',
   '/icon.svg',
   '/pwa-192x192.png',
   '/pwa-512x512.png',
+  '/pwa-maskable-512x512.png',
   '/apple-touch-icon.png',
   '/images/toallita_higienica_organica.jpg',
 ];
@@ -41,21 +37,32 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/')) return;
+  if (url.pathname.startsWith('/_next/webpack-hmr')) return;
+  if (url.searchParams.has('_rsc')) return;
 
-  // Network-first for HTML navigation, cache-first for static assets
-  if (request.mode === 'navigate') {
+  // Network-first for navigation HTML and Next.js bundles so client JS always matches server HTML
+  if (request.mode === 'navigate' || url.pathname.startsWith('/_next/')) {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          if (response && response.status === 200) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
           return response;
         })
-        .catch(() => caches.match(request).then((cached) => cached || caches.match('/')))
+        .catch(() =>
+          caches.match(request).then((cached) => {
+            if (cached) return cached;
+            if (request.mode === 'navigate') return caches.match('/');
+            return undefined;
+          })
+        )
     );
     return;
   }
 
+  // Cache-first only for immutable icons and local images
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;

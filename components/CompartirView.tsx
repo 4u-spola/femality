@@ -23,6 +23,7 @@ const RECIPIENT_CONFIG: {
 const SHARE_ITEMS: { key: ShareKey; label: string }[] = [
   { key: 'fechas', label: 'Fechas del ciclo' },
   { key: 'toallas', label: 'Marca de toallas higiénicas' },
+  { key: 'anticonceptivos', label: 'Anticonceptivos que consume' },
   { key: 'tratamientos', label: 'Tratamientos que le alivian' },
   { key: 'visitas', label: 'Visitas médicas' },
 ];
@@ -39,6 +40,20 @@ export function CompartirView() {
     null
   );
 
+  const contraceptiveSummary = !state.usesContraceptives
+    ? 'No registra consumo actual de anticonceptivos.'
+    : [
+        [state.contraceptiveType || 'Pastillas', state.contraceptiveBrand]
+          .filter(Boolean)
+          .join(' · '),
+        state.contraceptiveSchedule,
+        state.contraceptiveNextDate
+          ? `Reposición: ${state.contraceptiveNextDate}`
+          : '',
+      ]
+        .filter(Boolean)
+        .join(' · ');
+
   const sampleDetails: Record<ShareKey, { title: string; text: string }> = {
     fechas: {
       title: 'Fechas del ciclo',
@@ -47,6 +62,10 @@ export function CompartirView() {
     toallas: {
       title: 'Marca de toallas higiénicas',
       text: `${state.padBrand} (${state.padDetails})`,
+    },
+    anticonceptivos: {
+      title: 'Anticonceptivos que consume',
+      text: contraceptiveSummary,
     },
     tratamientos: {
       title: 'Tratamientos que le alivian',

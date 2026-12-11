@@ -8,6 +8,11 @@ create table if not exists public.femality_profiles (
   device_id text primary key,
   user_id uuid references auth.users(id) on delete set null,
   stage text not null default 'ciclo-regular',
+  uses_contraceptives boolean not null default false,
+  contraceptive_type text not null default 'Pastillas',
+  contraceptive_brand text not null default '',
+  contraceptive_schedule text not null default '',
+  contraceptive_notes text not null default '',
   contraceptive_reminder boolean not null default false,
   contraceptive_next_date text not null default '18 de diciembre',
   pad_brand text not null default 'Algodón Orgánico · Flujo medio',
@@ -62,11 +67,23 @@ create table if not exists public.femality_share_settings (
   recipient text not null check (recipient in ('Pareja', 'Mamá o Papá', 'Amiga')),
   share_fechas boolean not null default false,
   share_toallas boolean not null default false,
+  share_anticonceptivos boolean not null default false,
   share_tratamientos boolean not null default false,
   share_visitas boolean not null default false,
   updated_at timestamptz not null default now(),
   unique(device_id, recipient)
 );
+
+-- Migraciones idempotentes para proyectos existentes
+alter table public.femality_profiles
+  add column if not exists uses_contraceptives boolean not null default false,
+  add column if not exists contraceptive_type text not null default 'Pastillas',
+  add column if not exists contraceptive_brand text not null default '',
+  add column if not exists contraceptive_schedule text not null default '',
+  add column if not exists contraceptive_notes text not null default '';
+
+alter table public.femality_share_settings
+  add column if not exists share_anticonceptivos boolean not null default false;
 
 -- Row Level Security (RLS)
 alter table public.femality_profiles enable row level security;

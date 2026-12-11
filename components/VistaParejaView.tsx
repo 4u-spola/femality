@@ -6,6 +6,7 @@ import Link from 'next/link';
 import {
   ArrowLeft,
   CalendarRange,
+  Clock,
   Coffee,
   Eye,
   Flame,
@@ -13,6 +14,7 @@ import {
   Lock,
   Moon,
   PackageCheck,
+  Pill,
   Stethoscope,
 } from 'lucide-react';
 import { useFemality } from './FemalityProvider';
@@ -24,11 +26,16 @@ export function VistaParejaView() {
 
   const perms = state.shareSettings.Pareja;
   const hasAnyShared =
-    perms.fechas || perms.toallas || perms.tratamientos || perms.visitas;
+    perms.fechas ||
+    perms.toallas ||
+    perms.anticonceptivos ||
+    perms.tratamientos ||
+    perms.visitas;
 
   const sharedSummaryParts: string[] = [];
   if (perms.fechas) sharedSummaryParts.push('las fechas de su ciclo');
   if (perms.toallas) sharedSummaryParts.push('su marca de toallas higiénicas');
+  if (perms.anticonceptivos) sharedSummaryParts.push('sus anticonceptivos');
   if (perms.tratamientos) sharedSummaryParts.push('lo que le alivia');
   if (perms.visitas) sharedSummaryParts.push('sus visitas médicas');
 
@@ -171,6 +178,70 @@ export function VistaParejaView() {
                       {state.padDetails}
                     </p>
                   </div>
+                </article>
+              )}
+
+              {/* 3. Anticonceptivos que consume */}
+              {perms.anticonceptivos && (
+                <article className="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 flex flex-col gap-3">
+                  <header className="flex items-start justify-between gap-2">
+                    <div className="flex flex-col gap-1">
+                      <span className="font-label text-[14px] leading-[18px] font-bold text-on-surface-variant">
+                        Anticonceptivos que consume
+                      </span>
+                      <h2 className="font-title text-[20px] leading-[26px] font-bold text-on-surface">
+                        {state.usesContraceptives
+                          ? [
+                              state.contraceptiveType || 'Pastillas',
+                              state.contraceptiveBrand,
+                            ]
+                              .filter(Boolean)
+                              .join(' · ')
+                          : 'Sin consumo registrado'}
+                      </h2>
+                    </div>
+                    <span
+                      className="inline-flex shrink-0 items-center justify-center w-10 h-10 rounded-full bg-primary-tint text-primary"
+                      aria-hidden="true"
+                    >
+                      <Pill className="w-5 h-5" />
+                    </span>
+                  </header>
+
+                  {state.usesContraceptives ? (
+                    <div className="flex flex-col gap-2 pt-2.5 border-t border-outline-variant">
+                      {state.contraceptiveSchedule && (
+                        <p className="font-body text-[16px] leading-[24px] text-on-surface flex items-center gap-2">
+                          <Clock
+                            className="w-4 h-4 text-secondary shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span>{state.contraceptiveSchedule}</span>
+                        </p>
+                      )}
+                      {state.contraceptiveNextDate && (
+                        <p className="font-body text-[16px] leading-[24px] text-on-surface-variant">
+                          <strong>Próxima reposición:</strong>{' '}
+                          {state.contraceptiveNextDate}
+                        </p>
+                      )}
+                      {state.contraceptiveNotes && (
+                        <p className="font-body text-[15px] leading-[22px] text-on-surface-variant text-pretty">
+                          {state.contraceptiveNotes}
+                        </p>
+                      )}
+                      {!state.contraceptiveSchedule &&
+                        !state.contraceptiveNotes && (
+                          <p className="font-body text-[15px] leading-[22px] text-on-surface-variant">
+                            Método activo registrado en su seguimiento diario.
+                          </p>
+                        )}
+                    </div>
+                  ) : (
+                    <p className="font-body text-[16px] leading-[24px] text-on-surface-variant text-pretty">
+                      Actualmente no tiene registrado el consumo de anticonceptivos.
+                    </p>
+                  )}
                 </article>
               )}
 

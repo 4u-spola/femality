@@ -49,8 +49,18 @@ export function loadLocalState(): FemalityState {
       ...parsed,
       deviceId,
       shareSettings: {
-        ...defaults.shareSettings,
-        ...(parsed.shareSettings ?? {}),
+        Pareja: {
+          ...defaults.shareSettings.Pareja,
+          ...(parsed.shareSettings?.Pareja ?? {}),
+        },
+        'Mamá o Papá': {
+          ...defaults.shareSettings['Mamá o Papá'],
+          ...(parsed.shareSettings?.['Mamá o Papá'] ?? {}),
+        },
+        Amiga: {
+          ...defaults.shareSettings.Amiga,
+          ...(parsed.shareSettings?.Amiga ?? {}),
+        },
       },
       dailyLogs: {
         ...defaults.dailyLogs,

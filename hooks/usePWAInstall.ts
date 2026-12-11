@@ -51,7 +51,10 @@ export function usePWAInstall() {
     if (typeof window === 'undefined') return;
 
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js').catch(() => undefined);
+      navigator.serviceWorker
+        .register('/sw.js', { updateViaCache: 'none' })
+        .then((reg) => reg.update().catch(() => undefined))
+        .catch(() => undefined);
     }
 
     const handleBeforeInstallPrompt = (e: Event) => {

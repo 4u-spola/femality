@@ -69,15 +69,34 @@ export async function GET(req: NextRequest) {
     }
 
     const shareSettings: FemalityState['shareSettings'] = {
-      Pareja: { fechas: false, toallas: false, tratamientos: false, visitas: false },
-      'Mamá o Papá': { fechas: false, toallas: false, tratamientos: false, visitas: false },
-      Amiga: { fechas: false, toallas: false, tratamientos: false, visitas: false },
+      Pareja: {
+        fechas: false,
+        toallas: false,
+        anticonceptivos: false,
+        tratamientos: false,
+        visitas: false,
+      },
+      'Mamá o Papá': {
+        fechas: false,
+        toallas: false,
+        anticonceptivos: false,
+        tratamientos: false,
+        visitas: false,
+      },
+      Amiga: {
+        fechas: false,
+        toallas: false,
+        anticonceptivos: false,
+        tratamientos: false,
+        visitas: false,
+      },
     };
     for (const row of sharesRes.data ?? []) {
       if (RECIPIENTS.includes(row.recipient)) {
         shareSettings[row.recipient as ShareRecipient] = {
           fechas: Boolean(row.share_fechas),
           toallas: Boolean(row.share_toallas),
+          anticonceptivos: Boolean(row.share_anticonceptivos),
           tratamientos: Boolean(row.share_tratamientos),
           visitas: Boolean(row.share_visitas),
         };
@@ -87,6 +106,11 @@ export async function GET(req: NextRequest) {
     const state: Partial<FemalityState> = {
       deviceId,
       stage: profileRes.data.stage,
+      usesContraceptives: Boolean(profileRes.data.uses_contraceptives),
+      contraceptiveType: profileRes.data.contraceptive_type ?? 'Pastillas',
+      contraceptiveBrand: profileRes.data.contraceptive_brand ?? '',
+      contraceptiveSchedule: profileRes.data.contraceptive_schedule ?? '',
+      contraceptiveNotes: profileRes.data.contraceptive_notes ?? '',
       contraceptiveReminder: Boolean(profileRes.data.contraceptive_reminder),
       contraceptiveNextDate: profileRes.data.contraceptive_next_date,
       padBrand: profileRes.data.pad_brand,
@@ -145,6 +169,11 @@ export async function POST(req: NextRequest) {
       {
         device_id: state.deviceId,
         stage: state.stage,
+        uses_contraceptives: state.usesContraceptives,
+        contraceptive_type: state.contraceptiveType,
+        contraceptive_brand: state.contraceptiveBrand,
+        contraceptive_schedule: state.contraceptiveSchedule,
+        contraceptive_notes: state.contraceptiveNotes,
         contraceptive_reminder: state.contraceptiveReminder,
         contraceptive_next_date: state.contraceptiveNextDate,
         pad_brand: state.padBrand,
@@ -219,6 +248,7 @@ export async function POST(req: NextRequest) {
       recipient,
       share_fechas: state.shareSettings[recipient]?.fechas ?? false,
       share_toallas: state.shareSettings[recipient]?.toallas ?? false,
+      share_anticonceptivos: state.shareSettings[recipient]?.anticonceptivos ?? false,
       share_tratamientos: state.shareSettings[recipient]?.tratamientos ?? false,
       share_visitas: state.shareSettings[recipient]?.visitas ?? false,
       updated_at: new Date().toISOString(),

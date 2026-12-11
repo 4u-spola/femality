@@ -27,7 +27,27 @@ const splineMono = Spline_Sans_Mono({
 const APP_TITLE = 'Femality';
 const APP_DESCRIPTION =
   'El lugar donde colaboramos para aquellos días sean memorables';
-const APP_URL = process.env.APP_URL || 'http://localhost:3000';
+
+function getSafeMetadataBase(): URL {
+  const raw = (
+    process.env.APP_URL ||
+    process.env.RAILWAY_PUBLIC_DOMAIN ||
+    ''
+  ).trim();
+  const normalized = !raw
+    ? 'http://localhost:3000'
+    : /^https?:\/\//i.test(raw)
+      ? raw
+      : `https://${raw}`;
+  try {
+    return new URL(normalized);
+  } catch {
+    return new URL('http://localhost:3000');
+  }
+}
+
+const APP_BASE_URL = getSafeMetadataBase();
+const APP_URL = APP_BASE_URL.toString().replace(/\/$/, '');
 
 export const viewport: Viewport = {
   themeColor: '#983E23',
@@ -37,7 +57,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(APP_URL),
+  metadataBase: APP_BASE_URL,
   title: APP_TITLE,
   description: APP_DESCRIPTION,
   alternates: {
@@ -77,34 +97,16 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    name: APP_TITLE,
-    description: APP_DESCRIPTION,
-    applicationCategory: 'HealthApplication',
-    operatingSystem: 'All',
-    url: APP_URL,
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'USD',
-    },
-  };
-
   return (
     <html
       lang="es"
+      suppressHydrationWarning
       className={`${alegreya.variable} ${lato.variable} ${splineMono.variable}`}
     >
       <body
         suppressHydrationWarning
         className="bg-surface-container-low text-on-surface font-body antialiased min-h-screen selection:bg-primary-tint selection:text-on-primary-tint"
       >
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
         <FemalityProvider>{children}</FemalityProvider>
       </body>
     </html>

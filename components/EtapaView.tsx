@@ -129,24 +129,24 @@ export function EtapaView() {
                     {renderStageIcon(stage, isSelected)}
                   </span>
 
-                  <div className="flex-1 min-w-0">
-                    <h3
-                      className={`font-title text-[20px] leading-[26px] font-bold ${
+                  <span className="flex-1 min-w-0 block">
+                    <span
+                      className={`block font-title text-[20px] leading-[26px] font-bold ${
                         isSelected ? 'text-on-primary-tint' : 'text-on-surface'
                       }`}
                     >
                       {stage.name}
-                    </h3>
-                    <p
-                      className={`font-body text-[16px] leading-[24px] text-pretty ${
+                    </span>
+                    <span
+                      className={`block font-body text-[16px] leading-[24px] text-pretty ${
                         isSelected
                           ? 'text-on-primary-tint'
                           : 'text-on-surface-variant'
                       }`}
                     >
                       {stage.description}
-                    </p>
-                  </div>
+                    </span>
+                  </span>
 
                   {isSelected ? (
                     <CheckCircle2
