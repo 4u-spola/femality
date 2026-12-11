@@ -77,7 +77,7 @@ export function CompartirView() {
       <div className="flex flex-col gap-6">
         {/* Heading & Privacy Guarantee */}
         <section className="flex flex-col gap-2">
-          <h1 className="font-headline text-[26px] leading-[32px] md:text-[34px] md:leading-[40px] font-bold text-on-surface">
+          <h1 className="font-headline text-[26px] leading-[32px] font-bold text-on-surface">
             Compartir
           </h1>
           <p className="font-body text-[18px] leading-[27px] text-on-surface-variant text-pretty">
@@ -85,8 +85,8 @@ export function CompartirView() {
           </p>
         </section>
 
-        {/* People List: 1 col mobile, 3 cols desktop */}
-        <section className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        {/* People List */}
+        <section className="grid grid-cols-1 gap-4">
           {RECIPIENT_CONFIG.map(({ recipient, icon, tone }) => {
             const perms = state.shareSettings[recipient];
             const sharedCount = SHARE_ITEMS.filter(

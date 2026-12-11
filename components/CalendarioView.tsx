@@ -134,7 +134,7 @@ export function CalendarioView() {
       <div className="flex flex-col gap-6">
         {/* Month Header */}
         <section className="flex items-center justify-between gap-2">
-          <h1 className="font-headline text-[26px] leading-[32px] md:text-[34px] md:leading-[40px] font-bold text-on-surface">
+          <h1 className="font-headline text-[26px] leading-[32px] font-bold text-on-surface">
             {MONTH_NAMES_ES[monthIndex]} {year}
           </h1>
           <div className="flex items-center gap-1.5">
@@ -157,10 +157,10 @@ export function CalendarioView() {
           </div>
         </section>
 
-        {/* Responsive 2-column desktop / 1-column mobile layout */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+        {/* Single-column mobile layout */}
+        <div className="flex flex-col gap-6">
           {/* Calendar Card */}
-          <section className="md:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-2xl p-4 sm:p-5 flex flex-col gap-4">
+          <section className="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4 flex flex-col gap-4">
             {/* Weekday Headers */}
             <div className="grid grid-cols-7 text-center gap-1">
               {['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].map((day) => (
@@ -273,8 +273,8 @@ export function CalendarioView() {
             </div>
           </section>
 
-          {/* Right Column: Daily Annotation + Medical Visits */}
-          <div className="md:col-span-5 flex flex-col gap-6">
+          {/* Daily Annotation + Medical Visits */}
+          <div className="flex flex-col gap-6">
             {/* Anotación diaria */}
             <section className="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
               <div className="flex items-center justify-between gap-2 flex-wrap">

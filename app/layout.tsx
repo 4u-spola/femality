@@ -24,6 +24,11 @@ const splineMono = Spline_Sans_Mono({
   display: 'swap',
 });
 
+const APP_TITLE = 'Femality';
+const APP_DESCRIPTION =
+  'El lugar donde colaboramos para aquellos días sean memorables';
+const APP_URL = process.env.APP_URL || 'http://localhost:3000';
+
 export const viewport: Viewport = {
   themeColor: '#983E23',
   width: 'device-width',
@@ -32,25 +37,38 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'Femality — Cada etapa, a tu manera',
-  description:
-    'Seguimiento femenino cálido y privado para cada etapa de tu vida, con calendario, registro diario y control total de lo que compartes.',
+  metadataBase: new URL(APP_URL),
+  title: APP_TITLE,
+  description: APP_DESCRIPTION,
+  alternates: {
+    canonical: '/',
+  },
   openGraph: {
-    title: 'Femality — Cada etapa, a tu manera',
-    description:
-      'Seguimiento femenino cálido y privado para cada etapa de tu vida, con calendario, registro diario y control total de lo que compartes.',
+    title: APP_TITLE,
+    description: APP_DESCRIPTION,
+    siteName: APP_TITLE,
+    url: APP_URL,
     type: 'website',
+    locale: 'es_ES',
+    images: [
+      {
+        url: '/og-image.jpg',
+        width: 1200,
+        height: 675,
+        alt: 'Femality — El lugar donde colaboramos para aquellos días sean memorables',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Femality — Cada etapa, a tu manera',
-    description:
-      'Seguimiento femenino cálido y privado para cada etapa de tu vida, con calendario, registro diario y control total de lo que compartes.',
+    title: APP_TITLE,
+    description: APP_DESCRIPTION,
+    images: ['/og-image.jpg'],
   },
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
-    title: 'Femality',
+    title: APP_TITLE,
   },
   icons: {
     icon: '/icon.svg',
@@ -59,6 +77,21 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: APP_TITLE,
+    description: APP_DESCRIPTION,
+    applicationCategory: 'HealthApplication',
+    operatingSystem: 'All',
+    url: APP_URL,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+  };
+
   return (
     <html
       lang="es"
@@ -66,8 +99,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body
         suppressHydrationWarning
-        className="bg-surface text-on-surface font-body antialiased min-h-screen selection:bg-primary-tint selection:text-on-primary-tint"
+        className="bg-surface-container-low text-on-surface font-body antialiased min-h-screen selection:bg-primary-tint selection:text-on-primary-tint"
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <FemalityProvider>{children}</FemalityProvider>
       </body>
     </html>

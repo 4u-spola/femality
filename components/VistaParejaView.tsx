@@ -34,9 +34,9 @@ export function VistaParejaView() {
 
   return (
     <AppShell hideChrome>
-      <div className="min-h-screen max-w-md md:max-w-4xl mx-auto bg-surface flex flex-col">
+      <div className="min-h-screen max-w-md mx-auto bg-surface flex flex-col sm:border-x sm:border-outline-variant/60">
         {/* Contextual Header */}
-        <header className="px-5 md:px-8 pt-6 pb-4 flex items-center justify-between gap-2 border-b border-outline-variant bg-surface">
+        <header className="px-5 pt-6 pb-4 flex items-center justify-between gap-2 border-b border-outline-variant bg-surface">
           <Link
             href="/compartir"
             className="inline-flex items-center gap-1.5 min-h-[44px] pr-3 rounded-full text-on-surface hover:bg-surface-container-low transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
@@ -49,7 +49,7 @@ export function VistaParejaView() {
           </span>
         </header>
 
-        <main className="flex-1 px-5 md:px-8 py-6 flex flex-col gap-6">
+        <main className="flex-1 px-5 py-6 flex flex-col gap-6">
           {/* Intro */}
           <section className="flex flex-col gap-1.5">
             <div className="flex items-center gap-1.5 text-primary">
@@ -58,10 +58,10 @@ export function VistaParejaView() {
                 Solo ves lo que eligió compartir
               </span>
             </div>
-            <h1 className="font-headline text-[26px] leading-[32px] md:text-[34px] md:leading-[40px] font-bold text-on-surface text-balance">
+            <h1 className="font-headline text-[26px] leading-[32px] font-bold text-on-surface text-balance">
               Información compartida contigo
             </h1>
-            <p className="font-body text-[16px] leading-[24px] text-on-surface-variant text-pretty max-w-2xl">
+            <p className="font-body text-[16px] leading-[24px] text-on-surface-variant text-pretty">
               {hasAnyShared
                 ? `Tienes permiso para consultar ${sharedSummaryParts.join(', ')}.`
                 : 'Por privacidad, todo está apagado por defecto hasta que ella elija qué compartir contigo.'}
@@ -81,24 +81,24 @@ export function VistaParejaView() {
                   </p>
                 </div>
               </div>
-              <div className="flex flex-col sm:flex-row gap-3">
+              <div className="flex flex-col gap-3">
                 <button
                   type="button"
                   onClick={enablePartnerSample}
-                  className="flex-1 inline-flex items-center justify-center min-h-12 px-5 rounded-xl bg-primary text-on-primary font-label text-[16px] font-bold hover:bg-primary-container transition-colors"
+                  className="w-full inline-flex items-center justify-center min-h-12 px-5 rounded-xl bg-primary text-on-primary font-label text-[16px] font-bold hover:bg-primary-container transition-colors"
                 >
                   Activar vista compartida
                 </button>
                 <Link
                   href="/compartir"
-                  className="flex-1 inline-flex items-center justify-center min-h-12 px-5 rounded-xl bg-surface-container-low text-on-surface border border-outline-variant font-label text-[16px] font-bold hover:bg-surface-container transition-colors"
+                  className="w-full inline-flex items-center justify-center min-h-12 px-5 rounded-xl bg-surface-container-low text-on-surface border border-outline-variant font-label text-[16px] font-bold hover:bg-surface-container transition-colors"
                 >
                   Configurar en Compartir
                 </Link>
               </div>
             </section>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+            <div className="flex flex-col gap-6">
               {/* 1. Fecha del ciclo */}
               {perms.fechas && (
                 <article className="bg-primary-tint border border-outline-variant rounded-2xl p-6 flex flex-col gap-3">
@@ -241,7 +241,7 @@ export function VistaParejaView() {
         </main>
 
         {/* Footer Privacy Note */}
-        <footer className="px-5 md:px-8 pb-6 pt-1">
+        <footer className="px-5 pb-6 pt-1">
           <div className="flex items-center gap-2.5 p-4 rounded-2xl bg-surface-container-low border border-outline-variant">
             <Lock
               className="w-5 h-5 text-on-surface-variant shrink-0"

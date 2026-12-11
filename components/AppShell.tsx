@@ -23,7 +23,7 @@ export function AppShell({ children, hideChrome = false }: AppShellProps) {
 
   if (hideChrome) {
     return (
-      <div className="min-h-screen bg-surface text-on-surface">
+      <div className="min-h-screen bg-surface-container-low text-on-surface">
         <OfflineIndicator />
         {children}
       </div>
@@ -35,94 +35,45 @@ export function AppShell({ children, hideChrome = false }: AppShellProps) {
   const isCompartir = pathname.startsWith('/compartir');
 
   return (
-    <div className="min-h-screen bg-surface text-on-surface flex flex-col pb-24 md:pb-12">
+    <div className="min-h-screen w-full max-w-md mx-auto bg-surface text-on-surface flex flex-col pb-24 sm:border-x sm:border-outline-variant/60">
       <OfflineIndicator />
 
-      {/* Top App Shell Header — faithful mobile shell, expands cleanly on desktop */}
-      <header className="w-full border-b border-outline-variant bg-surface">
-        <div className="max-w-md md:max-w-5xl mx-auto px-5 md:px-8 pt-6 md:pt-4 pb-4 flex items-center justify-between gap-4 md:gap-8">
-          {/* Zone 1: Brand mark */}
+      {/* Mobile Top App Shell Header */}
+      <header className="w-full px-5 pt-6 pb-4 flex items-center justify-between gap-2 border-b border-outline-variant bg-surface">
+        <Link
+          href="/"
+          className="flex items-center gap-2 shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg"
+        >
+          <span
+            className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary-tint text-primary shrink-0"
+            aria-hidden="true"
+          >
+            <Flower2 className="w-5 h-5" />
+          </span>
+          <span className="font-headline text-[22px] leading-7 font-bold text-on-surface">
+            Femality
+          </span>
+        </Link>
+
+        <div className="flex items-center gap-2 shrink-0">
+          <PWAInstallButton />
           <Link
-            href="/"
-            className="flex items-center gap-2.5 shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg"
+            href="/etapa"
+            className="inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-label text-[14px] font-bold hover:bg-surface-container transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            <span
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary-tint text-primary shrink-0"
-              aria-hidden="true"
-            >
-              <Flower2 className="w-5 h-5" />
-            </span>
-            <span className="font-headline text-[22px] leading-7 font-bold text-on-surface">
-              Femality
-            </span>
+            <SlidersHorizontal className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+            <span>Mi etapa</span>
           </Link>
-
-          {/* Zone 2: Desktop navigation links (clean typography, single-line) */}
-          <nav
-            aria-label="Navegación principal escritorio"
-            className="hidden md:flex items-center gap-6 text-sm font-bold"
-          >
-            <Link
-              href="/"
-              className={`py-1.5 whitespace-nowrap shrink-0 transition-colors border-b-2 ${
-                isHoy
-                  ? 'text-primary border-primary'
-                  : 'text-on-surface-variant border-transparent hover:text-on-surface'
-              }`}
-            >
-              Hoy
-            </Link>
-            <Link
-              href="/calendario"
-              className={`py-1.5 whitespace-nowrap shrink-0 transition-colors border-b-2 ${
-                isCalendario
-                  ? 'text-primary border-primary'
-                  : 'text-on-surface-variant border-transparent hover:text-on-surface'
-              }`}
-            >
-              Calendario
-            </Link>
-            <Link
-              href="/compartir"
-              className={`py-1.5 whitespace-nowrap shrink-0 transition-colors border-b-2 ${
-                isCompartir
-                  ? 'text-primary border-primary'
-                  : 'text-on-surface-variant border-transparent hover:text-on-surface'
-              }`}
-            >
-              Compartir
-            </Link>
-            <Link
-              href="/vista-pareja"
-              className="py-1.5 whitespace-nowrap shrink-0 transition-colors border-b-2 text-on-surface-variant border-transparent hover:text-on-surface"
-            >
-              Vista de Pareja
-            </Link>
-          </nav>
-
-          {/* Zone 3: Stage selector button + optional PWA install */}
-          <div className="flex items-center gap-2 shrink-0">
-            <PWAInstallButton />
-            <Link
-              href="/etapa"
-              className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-label text-[14px] font-bold hover:bg-surface-container transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              <SlidersHorizontal className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
-              <span>Mi etapa</span>
-            </Link>
-          </div>
         </div>
       </header>
 
-      {/* Main Content Container */}
-      <main className="flex-1 w-full max-w-md md:max-w-5xl mx-auto px-5 md:px-8 py-6 md:py-8">
-        {children}
-      </main>
+      {/* Mobile Main Content */}
+      <main className="flex-1 w-full px-5 py-6">{children}</main>
 
-      {/* Mobile Bottom Navigation Bar (exact 3 tabs matching Stitch designs) */}
+      {/* Fixed Bottom Navigation Bar (strictly mobile column) */}
       <nav
         aria-label="Navegación principal"
-        className="md:hidden fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-surface-container-lowest/95 backdrop-blur-md border-t border-outline-variant z-20"
+        className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-surface-container-lowest/95 backdrop-blur-md border-t border-outline-variant sm:border-x sm:border-outline-variant/60 z-20"
       >
         <div className="grid grid-cols-3">
           <Link

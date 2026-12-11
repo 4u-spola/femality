@@ -57,7 +57,7 @@ export function EtapaView() {
 
   return (
     <AppShell hideChrome>
-      <div className="min-h-screen max-w-md md:max-w-3xl mx-auto bg-surface flex flex-col justify-between px-5 md:px-8 py-6 gap-6">
+      <div className="min-h-screen max-w-md mx-auto bg-surface flex flex-col justify-between px-5 py-6 gap-6 sm:border-x sm:border-outline-variant/60">
         {/* Header */}
         <header className="flex flex-col gap-2.5 pt-2">
           <div className="flex items-center justify-between gap-2">
@@ -81,10 +81,10 @@ export function EtapaView() {
           </div>
 
           <div className="flex flex-col gap-1.5 pt-2">
-            <h1 className="font-display text-[30px] leading-[36px] md:text-[36px] md:leading-[42px] tracking-[-0.02em] font-bold text-on-surface text-balance">
+            <h1 className="font-display text-[30px] leading-[36px] tracking-[-0.02em] font-bold text-on-surface text-balance">
               Cada etapa, a tu manera
             </h1>
-            <p className="font-body text-[18px] leading-[27px] text-on-surface-variant text-pretty max-w-2xl">
+            <p className="font-body text-[18px] leading-[27px] text-on-surface-variant text-pretty">
               Elige en qué momento te encuentras hoy. Puedes cambiarlo cuando lo necesites.
             </p>
           </div>
@@ -97,7 +97,7 @@ export function EtapaView() {
           </h2>
 
           <div
-            className="grid grid-cols-1 md:grid-cols-2 gap-2.5 md:gap-3.5"
+            className="grid grid-cols-1 gap-2.5"
             role="radiogroup"
             aria-label="Etapas de vida"
           >

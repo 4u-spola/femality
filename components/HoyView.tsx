@@ -91,19 +91,19 @@ export function HoyView() {
     <AppShell>
       <div className="flex flex-col gap-6">
         {/* Page Heading & Stage Switcher */}
-        <section className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <section className="flex flex-col gap-4">
           <div className="flex flex-col gap-1">
             <p className="font-label text-[14px] leading-[18px] font-bold text-on-surface-variant">
               Jueves, 10 de diciembre
             </p>
-            <h1 className="font-headline text-[26px] leading-[32px] md:text-[34px] md:leading-[40px] font-bold text-on-surface">
+            <h1 className="font-headline text-[26px] leading-[32px] font-bold text-on-surface">
               Hoy
             </h1>
           </div>
 
           {/* Segmented Switcher (Stage vs Menopausia) */}
           <div
-            className="p-1 rounded-2xl bg-surface-container grid grid-cols-2 gap-1 md:w-[340px]"
+            className="p-1 rounded-2xl bg-surface-container grid grid-cols-2 gap-1"
             role="tablist"
             aria-label="Ejemplos de etapa en Hoy"
           >
@@ -136,16 +136,16 @@ export function HoyView() {
           </div>
         </section>
 
-        {/* Responsive 2-column grid on desktop, 1-column stack on mobile */}
+        {/* Single-column mobile stack */}
         <motion.div
           key={currentStage.id}
           initial={{ opacity: 0.85, y: 4 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.16, ease: 'easeOut' }}
-          className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start"
+          className="flex flex-col gap-6"
         >
-          {/* Left Column: Summary + Optional Reminders / Relief */}
-          <div className="md:col-span-5 flex flex-col gap-6">
+          {/* Summary + Optional Reminders / Relief */}
+          <div className="flex flex-col gap-6">
             {/* Summary Card */}
             <article
               className={`rounded-2xl p-6 flex flex-col gap-2.5 border ${
@@ -254,8 +254,8 @@ export function HoyView() {
             )}
           </div>
 
-          {/* Right Column: One-tap Daily Registration */}
-          <section className="md:col-span-7 flex flex-col gap-4">
+          {/* One-tap Daily Registration */}
+          <section className="flex flex-col gap-4">
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-title text-[20px] leading-[26px] font-bold text-on-surface">
                 Registro de hoy

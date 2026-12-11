@@ -3,10 +3,10 @@ import type { MetadataRoute } from 'next';
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: '/',
-    name: 'Femality — Cada etapa, a tu manera',
+    name: 'Femality',
     short_name: 'Femality',
     description:
-      'Seguimiento femenino cálido y privado para cada etapa de tu vida, con calendario, registro diario y control total de lo que compartes.',
+      'El lugar donde colaboramos para aquellos días sean memorables',
     start_url: '/',
     scope: '/',
     display: 'standalone',
