@@ -4,11 +4,23 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
 let clientInstance: SupabaseClient | null = null;
 
+function getPublicSupabaseKey(): string | undefined {
+  return (
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    undefined
+  );
+}
+
 export function isSupabaseConfiguredClient(): boolean {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = getPublicSupabaseKey();
+
   return Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY &&
-      !process.env.NEXT_PUBLIC_SUPABASE_URL.includes('YOUR_PROJECT_ID')
+    url &&
+      key &&
+      !url.includes('YOUR_PROJECT_ID') &&
+      !key.includes('YOUR_KEY')
   );
 }
 
@@ -18,10 +30,10 @@ export function getSupabaseBrowserClient(deviceId?: string): SupabaseClient | nu
   }
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+  const publicKey = getPublicSupabaseKey()!;
 
   if (deviceId) {
-    return createClient(url, anonKey, {
+    return createClient(url, publicKey, {
       global: {
         headers: {
           'x-femality-device-id': deviceId,
@@ -31,7 +43,7 @@ export function getSupabaseBrowserClient(deviceId?: string): SupabaseClient | nu
   }
 
   if (!clientInstance) {
-    clientInstance = createClient(url, anonKey);
+    clientInstance = createClient(url, publicKey);
   }
   return clientInstance;
 }

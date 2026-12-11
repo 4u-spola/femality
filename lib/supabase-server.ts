@@ -1,14 +1,22 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
+function getPublicSupabaseKey(): string | undefined {
+  return (
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    undefined
+  );
+}
+
 export function isSupabaseConfiguredServer(): boolean {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key =
-    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const key = getPublicSupabaseKey();
 
   return Boolean(
     url &&
       key &&
       !url.includes('YOUR_PROJECT_ID') &&
+      !key.includes('YOUR_KEY') &&
       !key.includes('MY_SUPABASE_')
   );
 }
@@ -19,8 +27,7 @@ export function getSupabaseServerClient(deviceId?: string): SupabaseClient | nul
   }
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-  const key =
-    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+  const key = getPublicSupabaseKey()!;
 
   return createClient(url, key, {
     auth: {

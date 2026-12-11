@@ -81,33 +81,49 @@ create policy "Femality profiles access"
   for all
   using (
     auth.uid() = user_id
-    or device_id = coalesce(current_setting('request.headers', true)::json->>'x-femality-device-id', device_id)
+    or device_id = current_setting('request.headers', true)::json->>'x-femality-device-id'
   )
   with check (
     auth.uid() = user_id
-    or device_id = coalesce(current_setting('request.headers', true)::json->>'x-femality-device-id', device_id)
+    or device_id = current_setting('request.headers', true)::json->>'x-femality-device-id'
   );
 
 create policy "Femality daily logs access"
   on public.femality_daily_logs
   for all
-  using (true)
-  with check (true);
+  using (
+    device_id = current_setting('request.headers', true)::json->>'x-femality-device-id'
+  )
+  with check (
+    device_id = current_setting('request.headers', true)::json->>'x-femality-device-id'
+  );
 
 create policy "Femality calendar entries access"
   on public.femality_calendar_entries
   for all
-  using (true)
-  with check (true);
+  using (
+    device_id = current_setting('request.headers', true)::json->>'x-femality-device-id'
+  )
+  with check (
+    device_id = current_setting('request.headers', true)::json->>'x-femality-device-id'
+  );
 
 create policy "Femality medical visits access"
   on public.femality_medical_visits
   for all
-  using (true)
-  with check (true);
+  using (
+    device_id = current_setting('request.headers', true)::json->>'x-femality-device-id'
+  )
+  with check (
+    device_id = current_setting('request.headers', true)::json->>'x-femality-device-id'
+  );
 
 create policy "Femality share settings access"
   on public.femality_share_settings
   for all
-  using (true)
-  with check (true);
+  using (
+    device_id = current_setting('request.headers', true)::json->>'x-femality-device-id'
+  )
+  with check (
+    device_id = current_setting('request.headers', true)::json->>'x-femality-device-id'
+  );
