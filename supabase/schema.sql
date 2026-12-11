@@ -93,6 +93,7 @@ alter table public.femality_medical_visits enable row level security;
 alter table public.femality_share_settings enable row level security;
 
 -- Políticas de acceso por device_id (header x-femality-device-id) o usuario autenticado
+drop policy if exists "Femality profiles access" on public.femality_profiles;
 create policy "Femality profiles access"
   on public.femality_profiles
   for all
@@ -105,6 +106,7 @@ create policy "Femality profiles access"
     or device_id = current_setting('request.headers', true)::json->>'x-femality-device-id'
   );
 
+drop policy if exists "Femality daily logs access" on public.femality_daily_logs;
 create policy "Femality daily logs access"
   on public.femality_daily_logs
   for all
@@ -115,6 +117,7 @@ create policy "Femality daily logs access"
     device_id = current_setting('request.headers', true)::json->>'x-femality-device-id'
   );
 
+drop policy if exists "Femality calendar entries access" on public.femality_calendar_entries;
 create policy "Femality calendar entries access"
   on public.femality_calendar_entries
   for all
@@ -125,6 +128,7 @@ create policy "Femality calendar entries access"
     device_id = current_setting('request.headers', true)::json->>'x-femality-device-id'
   );
 
+drop policy if exists "Femality medical visits access" on public.femality_medical_visits;
 create policy "Femality medical visits access"
   on public.femality_medical_visits
   for all
@@ -135,6 +139,7 @@ create policy "Femality medical visits access"
     device_id = current_setting('request.headers', true)::json->>'x-femality-device-id'
   );
 
+drop policy if exists "Femality share settings access" on public.femality_share_settings;
 create policy "Femality share settings access"
   on public.femality_share_settings
   for all

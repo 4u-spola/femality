@@ -4,6 +4,26 @@ import type { FemalityState, ShareRecipient } from '@/lib/femality-types';
 
 const RECIPIENTS: ShareRecipient[] = ['Pareja', 'Mamá o Papá', 'Amiga'];
 
+function isMissingColumnError(err: unknown): boolean {
+  if (!err || typeof err !== 'object') return false;
+  const e = err as { code?: string; message?: string };
+  return (
+    e.code === 'PGRST204' ||
+    e.code === '42703' ||
+    Boolean(e.message && /column .* does not exist|schema cache/i.test(e.message))
+  );
+}
+
+function isMissingTableError(err: unknown): boolean {
+  if (!err || typeof err !== 'object') return false;
+  const e = err as { code?: string; message?: string };
+  return (
+    e.code === '42P01' ||
+    e.code === 'PGRST205' ||
+    Boolean(e.message && /relation .* does not exist|could not find the table/i.test(e.message))
+  );
+}
+
 export async function GET(req: NextRequest) {
   const deviceId = req.nextUrl.searchParams.get('deviceId')?.trim();
   if (!deviceId) {
@@ -48,6 +68,15 @@ export async function GET(req: NextRequest) {
         .select('*')
         .eq('device_id', deviceId),
     ]);
+
+    if (profileRes.error && isMissingTableError(profileRes.error)) {
+      return NextResponse.json({
+        connected: true,
+        provider: 'supabase',
+        data: null,
+        schemaPending: true,
+      });
+    }
 
     if (!profileRes.data) {
       return NextResponse.json({ connected: true, provider: 'supabase', data: null });
@@ -164,30 +193,56 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ connected: false, provider: 'local', synced: false });
     }
 
-    // 1. Upsert profile
-    const { error: profileErr } = await supabase.from('femality_profiles').upsert(
-      {
-        device_id: state.deviceId,
-        stage: state.stage,
-        uses_contraceptives: state.usesContraceptives,
-        contraceptive_type: state.contraceptiveType,
-        contraceptive_brand: state.contraceptiveBrand,
-        contraceptive_schedule: state.contraceptiveSchedule,
-        contraceptive_notes: state.contraceptiveNotes,
-        contraceptive_reminder: state.contraceptiveReminder,
-        contraceptive_next_date: state.contraceptiveNextDate,
-        pad_brand: state.padBrand,
-        pad_details: state.padDetails,
-        pad_wings: state.padWings,
-        relief_treatments: state.reliefTreatments,
-        updated_at: new Date().toISOString(),
-      },
-      { onConflict: 'device_id' }
-    );
+    let schemaNeedsMigration = false;
+    const nowIso = new Date().toISOString();
+
+    // 1. Upsert profile (with graceful fallback if new contraceptive columns are not migrated yet)
+    const baseProfilePayload = {
+      device_id: state.deviceId,
+      stage: state.stage,
+      contraceptive_reminder: state.contraceptiveReminder,
+      contraceptive_next_date: state.contraceptiveNextDate,
+      pad_brand: state.padBrand,
+      pad_details: state.padDetails,
+      pad_wings: state.padWings,
+      relief_treatments: state.reliefTreatments,
+      updated_at: nowIso,
+    };
+
+    const fullProfilePayload = {
+      ...baseProfilePayload,
+      uses_contraceptives: state.usesContraceptives,
+      contraceptive_type: state.contraceptiveType,
+      contraceptive_brand: state.contraceptiveBrand,
+      contraceptive_schedule: state.contraceptiveSchedule,
+      contraceptive_notes: state.contraceptiveNotes,
+    };
+
+    let { error: profileErr } = await supabase
+      .from('femality_profiles')
+      .upsert(fullProfilePayload, { onConflict: 'device_id' });
+
+    if (profileErr && isMissingTableError(profileErr)) {
+      return NextResponse.json({
+        connected: true,
+        provider: 'supabase',
+        synced: false,
+        schemaPending: true,
+      });
+    }
+
+    if (profileErr && isMissingColumnError(profileErr)) {
+      schemaNeedsMigration = true;
+      const retry = await supabase
+        .from('femality_profiles')
+        .upsert(baseProfilePayload, { onConflict: 'device_id' });
+      profileErr = retry.error;
+    }
+
     if (profileErr) throw profileErr;
 
     // 2. Upsert daily logs
-    const logRows = Object.entries(state.dailyLogs).map(([key, val]) => {
+    const logRows = Object.entries(state.dailyLogs ?? {}).map(([key, val]) => {
       const [log_date, stage_mode] = key.split('__');
       return {
         device_id: state.deviceId,
@@ -195,7 +250,7 @@ export async function POST(req: NextRequest) {
         stage_mode: stage_mode || 'ciclo-regular',
         moods: val.moods,
         symptoms: val.symptoms,
-        updated_at: new Date().toISOString(),
+        updated_at: nowIso,
       };
     });
     if (logRows.length > 0) {
@@ -206,16 +261,18 @@ export async function POST(req: NextRequest) {
     }
 
     // 3. Upsert calendar entries (period days + notes)
+    const periodDays = state.periodDays ?? [];
+    const notes = state.notes ?? {};
     const allDates = new Set<string>([
-      ...state.periodDays,
-      ...Object.keys(state.notes),
+      ...periodDays,
+      ...Object.keys(notes),
     ]);
     const calRows = Array.from(allDates).map((entry_date) => ({
       device_id: state.deviceId,
       entry_date,
-      is_period_day: state.periodDays.includes(entry_date),
-      note: state.notes[entry_date] ?? '',
-      updated_at: new Date().toISOString(),
+      is_period_day: periodDays.includes(entry_date),
+      note: notes[entry_date] ?? '',
+      updated_at: nowIso,
     }));
     if (calRows.length > 0) {
       const { error: calErr } = await supabase
@@ -225,11 +282,13 @@ export async function POST(req: NextRequest) {
     }
 
     // 4. Sync medical visits
-    await supabase
+    const { error: delVisitsErr } = await supabase
       .from('femality_medical_visits')
       .delete()
       .eq('device_id', state.deviceId);
-    if (state.medicalVisits.length > 0) {
+    if (delVisitsErr) throw delVisitsErr;
+
+    if ((state.medicalVisits ?? []).length > 0) {
       const { error: visitsErr } = await supabase.from('femality_medical_visits').insert(
         state.medicalVisits.map((v) => ({
           device_id: state.deviceId,
@@ -242,29 +301,62 @@ export async function POST(req: NextRequest) {
       if (visitsErr) throw visitsErr;
     }
 
-    // 5. Upsert share settings
-    const shareRows = RECIPIENTS.map((recipient) => ({
+    // 5. Upsert share settings (with fallback if share_anticonceptivos is not migrated yet)
+    const baseShareRows = RECIPIENTS.map((recipient) => ({
       device_id: state.deviceId,
       recipient,
       share_fechas: state.shareSettings[recipient]?.fechas ?? false,
       share_toallas: state.shareSettings[recipient]?.toallas ?? false,
-      share_anticonceptivos: state.shareSettings[recipient]?.anticonceptivos ?? false,
       share_tratamientos: state.shareSettings[recipient]?.tratamientos ?? false,
       share_visitas: state.shareSettings[recipient]?.visitas ?? false,
-      updated_at: new Date().toISOString(),
+      updated_at: nowIso,
     }));
-    const { error: shareErr } = await supabase
+
+    const fullShareRows = RECIPIENTS.map((recipient, idx) => ({
+      ...baseShareRows[idx],
+      share_anticonceptivos:
+        state.shareSettings[recipient]?.anticonceptivos ?? false,
+    }));
+
+    let { error: shareErr } = await supabase
       .from('femality_share_settings')
-      .upsert(shareRows, { onConflict: 'device_id,recipient' });
+      .upsert(fullShareRows, { onConflict: 'device_id,recipient' });
+
+    if (shareErr && isMissingColumnError(shareErr)) {
+      schemaNeedsMigration = true;
+      const retry = await supabase
+        .from('femality_share_settings')
+        .upsert(baseShareRows, { onConflict: 'device_id,recipient' });
+      shareErr = retry.error;
+    }
+
     if (shareErr) throw shareErr;
 
     return NextResponse.json({
       connected: true,
       provider: 'supabase',
       synced: true,
+      schemaNeedsMigration,
     });
   } catch (err) {
-    console.error('Supabase POST /api/femality/sync error:', err);
-    return NextResponse.json({ error: 'No se pudo sincronizar con Supabase' }, { status: 500 });
+    const errObj = (err && typeof err === 'object' ? err : {}) as {
+      code?: string;
+      message?: string;
+      details?: string;
+      hint?: string;
+    };
+    console.error(
+      'Supabase POST /api/femality/sync error:',
+      errObj.code ?? '',
+      errObj.message ?? err
+    );
+    return NextResponse.json(
+      {
+        error: 'No se pudo sincronizar con Supabase',
+        code: errObj.code ?? null,
+        detail: errObj.message ?? null,
+      },
+      { status: 500 }
+    );
   }
 }
